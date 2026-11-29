@@ -1,0 +1,44 @@
+tests/otherIncomeIntegration.test.js
+  s_adde51a32cb4ab::t_24289fcf7ef41e 8,13,19,24,34,41
+tests/easyTaxAdapter.test.js
+  s_adde51a32cb4ab::t_24289fcf7ef41e 39,70,97,179,199,224,256,264,275,287
+tests/patchVersion.test.js
+  s_adde51a32cb4ab::t_24289fcf7ef41e 4-9
+tests/tests-web/otherIncome.ui.spec.js
+  s_adde51a32cb4ab::t_24289fcf7ef41e 5,19,33
+tests/taxLogic.test.js
+  s_adde51a32cb4ab::t_24289fcf7ef41e 11,19,30,67,82
+tests/migrateOtherIncome.test.js
+  s_adde51a32cb4ab::t_24289fcf7ef41e 6,11,16,21,26
+tests/tests-api/taxLogicScenario.api.spec.js
+  s_adde51a32cb4ab::t_24289fcf7ef41e 22,84
+  s_adde51a32cb4ab::t_25a75227e36f93 125-131
+tests/pages/taxLogic/TaxPlannerPage.js
+  s_adde51a32cb4ab::t_f20e7e152f0477 57-64,143,311-347
+  s_adde51a32cb4ab::t_b48bd2386fbbf7 114-118
+tests/companyLogic.test.js
+  s_adde51a32cb4ab::t_24289fcf7ef41e 18,30,45,68,82,94,105,114
+tests/tests-web/taxLogicScenario.ui.spec.js
+  s_adde51a32cb4ab::t_f20e7e152f0477 61-63,70-72,75-78,141,171,173,236,238,242,244,247-248
+  s_adde51a32cb4ab::t_24289fcf7ef41e 17,27,36,52,66,134,199,232
+tests/otherIncome.test.js
+  s_adde51a32cb4ab::t_24289fcf7ef41e 6,9,12,15,20,24,27,31,38,41,45,51,63,67,72
+tests/incomeTaxMethods.test.js
+  s_adde51a32cb4ab::t_24289fcf7ef41e 5,8,11,14,17,20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c92ca8c13e8fba38e91783f509337642ee5ba366",
+  "prompts": {},
+  "sessions": {
+    "s_adde51a32cb4ab": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f35fa3f5-edda-44eb-88aa-89c23ca843e1",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Vit129 <vitosk129@gmail.com>"
+    }
+  }
+}
