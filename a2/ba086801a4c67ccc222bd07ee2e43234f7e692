@@ -1,0 +1,24 @@
+src/App.jsx
+  s_adde51a32cb4ab::t_8496b0e978ecf2 3,101,103-105,107,109-116,118-125,127-133
+  s_adde51a32cb4ab::t_bb008347bef96a 157-158
+tests/savedPlan.test.js
+  s_adde51a32cb4ab::t_4711e5e709a2a0 1-51
+src/io/savedPlan.js
+  s_adde51a32cb4ab::t_66fa223e1a725c 1-31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a2ba086801a4c67ccc222bd07ee2e43234f7e692",
+  "prompts": {},
+  "sessions": {
+    "s_adde51a32cb4ab": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f35fa3f5-edda-44eb-88aa-89c23ca843e1",
+        "model": "unknown"
+      },
+      "human_author": "Vit129 <vitosk129@gmail.com>"
+    }
+  }
+}
