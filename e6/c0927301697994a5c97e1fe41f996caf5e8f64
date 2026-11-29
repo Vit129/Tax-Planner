@@ -1,0 +1,35 @@
+src/logic/otherIncomeEntryRules.js
+  s_adde51a32cb4ab::t_23a597a609a72e 7-8,14-16
+  s_adde51a32cb4ab::t_01494734b4600e 1-6,9-13,17
+src/ui/OtherIncomeStep.jsx
+  s_adde51a32cb4ab::t_c564f50f44d065 5,8-9,19-20
+tests/otherIncomeEntryRules.test.js
+  s_adde51a32cb4ab::t_ee30dc27b2eeda 1-22
+tests/migrateOtherIncome.test.js
+  s_adde51a32cb4ab::t_daa04c5fd1fd38 16-25
+tests/tests-web/otherIncome.ui.spec.js
+  s_adde51a32cb4ab::t_37372fdd640a77 18-31
+tests/otherIncome.test.js
+  s_adde51a32cb4ab::t_daa04c5fd1fd38 20-23
+tests/pages/otherIncome/OtherIncomePage.js
+  s_adde51a32cb4ab::t_37372fdd640a77 23-27,30-33
+  s_adde51a32cb4ab::t_b48bd2386fbbf7 28-29,35,42
+src/logic/migrateOtherIncome.js
+  s_adde51a32cb4ab::t_c564f50f44d065 4-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e6c0927301697994a5c97e1fe41f996caf5e8f64",
+  "prompts": {},
+  "sessions": {
+    "s_adde51a32cb4ab": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f35fa3f5-edda-44eb-88aa-89c23ca843e1",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Vit129 <vitosk129@gmail.com>"
+    }
+  }
+}
