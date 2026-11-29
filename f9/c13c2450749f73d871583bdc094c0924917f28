@@ -1,0 +1,19 @@
+ARCHITECTURE.md
+  s_adde51a32cb4ab::t_786dea79f517f4 25-60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f9c13c2450749f73d871583bdc094c0924917f28",
+  "prompts": {},
+  "sessions": {
+    "s_adde51a32cb4ab": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f35fa3f5-edda-44eb-88aa-89c23ca843e1",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Vit129 <vitosk129@gmail.com>"
+    }
+  }
+}
