@@ -1,0 +1,27 @@
+tests/tests-web/otherIncome.ui.spec.js
+  s_adde51a32cb4ab::t_91826df8a65cbe 32-39
+src/easyTaxAdapter.js
+  s_adde51a32cb4ab::t_b91e27536a319d 521-524
+src/ui/OtherIncomeSummary.jsx
+  s_adde51a32cb4ab::t_b91e27536a319d 5,10
+tests/pages/otherIncome/OtherIncomePage.js
+  s_adde51a32cb4ab::t_91826df8a65cbe 23-30
+src/ui/OtherIncomeStep.jsx
+  s_adde51a32cb4ab::t_b91e27536a319d 5,8,18,24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "3f0ce005f6fdc19eafc23a03b2db7151bbf371b1",
+  "prompts": {},
+  "sessions": {
+    "s_adde51a32cb4ab": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f35fa3f5-edda-44eb-88aa-89c23ca843e1",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Vit129 <vitosk129@gmail.com>"
+    }
+  }
+}
