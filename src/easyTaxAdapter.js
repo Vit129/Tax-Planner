@@ -518,3 +518,7 @@ export function buildAiChatUrl(provider, prompt) {
   }
   return prefix + encodeURIComponent(prompt || '');
 }
+
+// UI reaches logic only through this adapter (see ARCHITECTURE.md).
+export { resetEntryForType, resetEntryForKind } from './logic/otherIncomeEntryRules.js';
+export { formatBaht } from './logic/evalExpression.js';

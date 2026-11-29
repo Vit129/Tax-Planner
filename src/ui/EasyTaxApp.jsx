@@ -5,7 +5,6 @@ import {
   isSampleBannerVisible,
 } from '@vit129/tax-ui';
 import STRINGS from '../config/strings';
-import OtherIncomeStep from './OtherIncomeStep';
 import OtherIncomeSummary from './OtherIncomeSummary';
 import IncomeCategoryTabs from './IncomeCategoryTabs';
 import COLORS from '../config/colors';

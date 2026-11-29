@@ -20,6 +20,14 @@ export class OtherIncomePage extends TaxPlannerPage {
     await this.withholding.fill(String(withholding));
   }
 
+  async fillWithholding(index, value) {
+    await this.page.getByTestId(`other-income-withholding-${index}`).fill(String(value));
+  }
+
+  async expectWithholding(index, value) {
+    await expect(this.page.getByTestId(`other-income-withholding-${index}`)).toHaveValue(String(value));
+  }
+
   async changeEntryType(index, type) {
     await this.page.getByTestId(`other-income-type-${index}`).selectOption(type);
   }

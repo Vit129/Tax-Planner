@@ -29,3 +29,11 @@ test('[FE-IT][Edge] changing the income type to 40(5) keeps the page rendering a
   await page.reload();
   await taxPage.expectOtherIncomeFormStillRenders();
 });
+
+test('[FE-IT][Edge] withholding cannot exceed the gross amount of the entry', async ({ page }) => {
+  const taxPage = new OtherIncomePage(page);
+  await taxPage.gotoAndReset();
+  await taxPage.addFreelanceIncome({ income: 50000, withholding: 0 });
+  await taxPage.fillWithholding(0, 80000);
+  await taxPage.expectWithholding(0, 50000);
+});

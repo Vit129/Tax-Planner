@@ -2,11 +2,12 @@ import React from 'react';
 import STRINGS from '../config/strings';
 import TYPOGRAPHY from '../config/typography';
 import COLORS from '../config/colors';
+import { formatBaht } from '../easyTaxAdapter';
 
 export default function OtherIncomeSummary({ plan }) {
   const other = plan?.otherIncomeSummary;
   if (!other || (other.includedIncome === 0 && other.excludedIncome === 0)) return null;
-  const format = n => `${STRINGS.CURRENCY_BAHT}${Math.round(n || 0).toLocaleString('en-US')}`;
+  const format = formatBaht;
   return <section style={{ background: COLORS.SURFACE, border: `1px solid ${COLORS.LINE}`, borderRadius: '10px', padding: '14px', display: 'grid', gap: '8px', fontSize: TYPOGRAPHY.SIZE_SMALL }}>
     <strong>{STRINGS.OTHER_TITLE}</strong>
     {other.incompleteCategories?.length > 0 && <div role="alert" style={{ color: COLORS.BAD }}>{STRINGS.OTHER_SUMMARY_INCOMPLETE}</div>}
