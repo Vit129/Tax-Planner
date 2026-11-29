@@ -1,6 +1,23 @@
 import STRINGS from './strings.js';
 
 export const TAX_YEAR = 2569;
+export const TAX_YEAR_CE = TAX_YEAR - 543;
+
+// Method 2 of the annual income tax: a flat rate on assessable income other than 40(1).
+export const INCOME_TAX_METHOD_TWO = {
+  MIN_INCOME: 120000,
+  RATE: 0.005,
+  EXEMPT_MAX_TAX: 5000,
+};
+
+// Standard (lump-sum) expense rates for other-income types 40(3), 40(5), 40(6) and 40(7).
+export const STANDARD_EXPENSE_RATES = {
+  RIGHTS_40_3: 0.5,
+  RENT_40_5: { building: 0.3, agri: 0.2, nonAgri: 0.15, vehicle: 0.3, other: 0.1, hirePurchaseBreach: 0.2 },
+  PROFESSION_40_6: 0.3,
+  PROFESSION_40_6_SPECIAL: 0.6,
+  CONTRACTOR_40_7: 0.6,
+};
 
 export const TAX_BRACKETS = [
   { min: 0,       max: 150000,   rate: 0,    cumulative: 0 },

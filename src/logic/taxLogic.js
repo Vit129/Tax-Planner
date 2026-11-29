@@ -5,6 +5,8 @@ import {
   DEDUCTION_RULES,
   SAMPLE_RMF_FUNDS,
   SAMPLE_PVD_FUNDS,
+  TAX_YEAR,
+  TAX_YEAR_CE,
 } from '../config/taxRules.js';
 import STRINGS from '../config/strings.js';
 import {
@@ -315,8 +317,8 @@ export function generateAiRmfPrompt({
   held = '',
   budget = 0,
   monthsLeft = 0,
-  ceYear = 2026,
-  beYear = 2569,
+  ceYear = TAX_YEAR_CE,
+  beYear = TAX_YEAR,
   marginalRatePct = 0,
   rmfFunds = SAMPLE_RMF_FUNDS,
   pvdFunds = SAMPLE_PVD_FUNDS,
