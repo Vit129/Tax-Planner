@@ -17,6 +17,10 @@ describe('[BE-UT] other income summary', () => {
     expect(() => summarizeOtherIncome([row('4', 10000, { electionGroup: 'other_investment', treatment: 'excluded', exclusionKind: 'final' })], 0)).toThrow(/eligible 40\(4\)/);
     expect(summarizeOtherIncome([row('4', 10000, { electionGroup: 'interest', treatment: 'excluded', exclusionKind: 'final' })], 0).finalTaxIncome).toBe(10000);
   });
+  it('[Edge] ignores a leftover exclusionKind on an included entry', () => {
+    expect(summarizeOtherIncome([row('5', 10000, { exclusionKind: 'final' })], 0)).toMatchObject({ includedIncome: 10000, finalTaxIncome: 0 });
+    expect(summarizeOtherIncome([row('4', 10000, { electionGroup: 'other_investment', exclusionKind: 'final' })], 0)).toMatchObject({ includedIncome: 10000, finalTaxIncome: 0 });
+  });
   it('[Success] adds permitted expenses and withholding on included income', () => {
     expect(summarizeOtherIncome([row('5', 100000, { expenses: 30000, withholding: 5000 })], 100000)).toMatchObject({ expenses: 80000, withholding: 5000 });
   });

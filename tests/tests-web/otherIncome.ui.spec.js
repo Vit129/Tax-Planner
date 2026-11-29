@@ -15,3 +15,17 @@ test('[FE-IT][Success] other income updates the annual tax and survives reload',
   await expect(taxPage.summaryBanner).toContainText('90');
   await expect(taxPage.incomeSummary).toContainText('200,000');
 });
+
+test('[FE-IT][Edge] changing the income type to 40(5) keeps the page rendering and updates the tax', async ({ page }) => {
+  const taxPage = new OtherIncomePage(page);
+  await taxPage.gotoAndReset();
+  await taxPage.fillBaseSalary(OTHER_INCOME_JOURNEY.monthlySalary);
+  await taxPage.addFreelanceIncome(OTHER_INCOME_JOURNEY);
+  const before = await taxPage.stickyTaxMeta.textContent();
+  await taxPage.changeEntryType(0, '5');
+  await taxPage.expectOtherIncomeFormStillRenders();
+  await taxPage.gross.fill(String(OTHER_INCOME_JOURNEY.income));
+  await expect(taxPage.stickyTaxMeta).not.toHaveText(before);
+  await page.reload();
+  await taxPage.expectOtherIncomeFormStillRenders();
+});

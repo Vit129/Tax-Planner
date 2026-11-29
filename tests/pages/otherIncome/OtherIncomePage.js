@@ -20,14 +20,26 @@ export class OtherIncomePage extends TaxPlannerPage {
     await this.withholding.fill(String(withholding));
   }
 
+  async changeEntryType(index, type) {
+    await this.page.getByTestId(`other-income-type-${index}`).selectOption(type);
+  }
+
+  async expectOtherIncomeFormStillRenders() {
+    await this.goToStep(1);
+    await this.otherTab.click();
+    await expect(this.addIncome).toBeVisible();
+    await expect(this.gross).toBeVisible();
+  }
+
   async expectPersistedEntry({ income, withholding }) {
+    await this.goToStep(1);
     await this.otherTab.click();
     await expect(this.gross).toHaveValue(String(income));
     await expect(this.withholding).toHaveValue(String(withholding));
   }
 
   async showSummary() {
-    await this.toggleModeBtn.click();
+    if (await this.wizardStepper.isVisible()) await this.toggleModeBtn.click();
     await expect(this.summaryBanner).toBeVisible();
   }
 }

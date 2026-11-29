@@ -27,7 +27,6 @@ export function summarizeOtherIncome(entries, employmentIncome) {
     if (!['included', 'excluded'].includes(entry.treatment)) throw new RangeError('Invalid tax treatment');
     const eligibleExclusion = entry.type === '4' && ['interest', 'thai_dividend'].includes(entry.electionGroup || 'interest');
     if (entry.treatment === 'excluded' && !eligibleExclusion) throw new RangeError('Exclusion is only supported for eligible 40(4) interest or Thai dividends');
-    if (entry.exclusionKind === 'final' && !eligibleExclusion) throw new RangeError('Final-tax treatment is only supported for eligible 40(4) interest or Thai dividends');
     const electionGroup = entry.type === '4' ? (entry.electionGroup || 'interest') : entry.electionGroup;
     if (entry.needsTreatmentReview) incompleteCategories.add(`40(${entry.type})`);
     if (entry.type === '4' && ['interest', 'thai_dividend'].includes(electionGroup) && gross > 0) {
