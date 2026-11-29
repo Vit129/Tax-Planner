@@ -15,7 +15,7 @@ import {
 import { calculateProgressiveTax } from '../src/logic/taxLogic.js';
 
 describe('companyLogic', () => {
-  it('[TC-COMPANY-LOGIC-001] calculates 12 months with fixed base salary correctly', () => {
+  it('[TC-COMPANY-LOGIC-001][BE-UT] calculates 12 months with fixed base salary correctly', () => {
     const co = {
       startMonth: 1,
       endMonth: 12,
@@ -27,7 +27,7 @@ describe('companyLogic', () => {
     expect(getCompanyAnnualSalary(co)).toBe(65000 * 12);
   });
 
-  it('[TC-COMPANY-LOGIC-002] handles mid-year start (e.g. April to Dec = 9 months)', () => {
+  it('[TC-COMPANY-LOGIC-002][BE-UT] handles mid-year start (e.g. April to Dec = 9 months)', () => {
     const co = {
       startMonth: 4,
       endMonth: 12,
@@ -42,7 +42,7 @@ describe('companyLogic', () => {
     expect(getCompanyAnnualSalary(co)).toBe(75000 * 9);
   });
 
-  it('[TC-COMPANY-LOGIC-003] handles mid-year salary adjustment with carry-forward', () => {
+  it('[TC-COMPANY-LOGIC-003][BE-UT] handles mid-year salary adjustment with carry-forward', () => {
     const co = {
       startMonth: 1,
       endMonth: 12,
@@ -65,7 +65,7 @@ describe('companyLogic', () => {
     expect(getCompanyLastSalary(co)).toBe(75000);
   });
 
-  it('supports single-month salary overrides without affecting subsequent months', () => {
+  it('[TC-COMPANY-LOGIC-004][BE-UT] supports single-month salary overrides without affecting subsequent months', () => {
     const co = {
       startMonth: 1,
       endMonth: 12,
@@ -79,7 +79,7 @@ describe('companyLogic', () => {
     expect(getCompanyExtraIncome(co)).toBe(4000);
   });
 
-  it('calculates fixed bonus using the last active salary', () => {
+  it('[TC-COMPANY-LOGIC-005][BE-UT] calculates fixed bonus using the last active salary', () => {
     const co = {
       startMonth: 1,
       endMonth: 12,
@@ -91,7 +91,7 @@ describe('companyLogic', () => {
     expect(getCompanyTotalBonus(co)).toBe(160000);
   });
 
-  it('calculates PVD contribution based on adjusted monthly salaries', () => {
+  it('[TC-COMPANY-LOGIC-006][BE-UT] calculates PVD contribution based on adjusted monthly salaries', () => {
     const co = {
       startMonth: 1,
       endMonth: 12,
@@ -102,7 +102,7 @@ describe('companyLogic', () => {
     expect(getCompanyPvdEmployee(co)).toBe(66000);
   });
 
-  it('calculates social security properly capped per month (875/mo, 10,500/yr in 2569)', () => {
+  it('[TC-COMPANY-LOGIC-007][BE-UT] calculates social security properly capped per month (875/mo, 10,500/yr in 2569)', () => {
     const co = {
       startMonth: 1,
       endMonth: 12,
@@ -111,7 +111,7 @@ describe('companyLogic', () => {
     expect(getCompanySocialSecurity(co)).toBe(10500);
   });
 
-  it('estimates employer withholding tax and breakdown accurately', () => {
+  it('[TC-COMPANY-LOGIC-008][BE-UT] estimates employer withholding tax and breakdown accurately', () => {
     const co = {
       startMonth: 1,
       endMonth: 12,

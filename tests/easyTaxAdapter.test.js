@@ -36,7 +36,7 @@ import {
 } from './fixtures/taxLogic/scenarios.data.js';
 
 describe('easyTaxAdapter — Display, Round-Trip, Edit, and Legacy V2 Compatibility', () => {
-  it('maps the SAMPLE CO fixture to exact @vit129/tax-ui display fields and Tax-Planner plan math', () => {
+  it('[TC-ADAPTER-IT-001][BE-IT] maps the SAMPLE CO fixture to exact @vit129/tax-ui display fields and Tax-Planner plan math', () => {
     const [tpComp] = SHAPE_FIXTURE.companies;
     const core = toCoreCompany(tpComp);
     const exp = SHAPE_FIXTURE.expectedDisplay;
@@ -67,7 +67,7 @@ describe('easyTaxAdapter — Display, Round-Trip, Edit, and Legacy V2 Compatibil
     expect(plan.settlement.isRefund).toBe(true);
   });
 
-  it('round-trips SHAPE_FIXTURE, LEGACY_V2_SAMPLE_FIXTURE, and all 14 golden SCENARIOS with zero tax drift', () => {
+  it('[TC-ADAPTER-IT-002][BE-IT] round-trips SHAPE_FIXTURE, LEGACY_V2_SAMPLE_FIXTURE, and all 14 golden SCENARIOS with zero tax drift', () => {
     const allCases = [
       SHAPE_FIXTURE,
       LEGACY_V2_SAMPLE_FIXTURE,
@@ -94,7 +94,7 @@ describe('easyTaxAdapter — Display, Round-Trip, Edit, and Legacy V2 Compatibil
     }
   });
 
-  it('updates tax on every field edit and restores exact ฿35,410 when reverted', () => {
+  it('[TC-ADAPTER-IT-003][BE-IT] updates tax on every field edit and restores exact ฿35,410 when reverted', () => {
     const baseCompanies = SHAPE_FIXTURE.companies;
     const baseDeductions = SHAPE_FIXTURE.deductions;
     const baselineTax = SHAPE_FIXTURE.expectedDisplay.taxPayable;
@@ -176,7 +176,7 @@ describe('easyTaxAdapter — Display, Round-Trip, Edit, and Legacy V2 Compatibil
     expect(revertedPlan.settlement.taxDiff).toBe(baselineRefund);
   });
 
-  it('keeps the What-If simulator isolated from basePlan taxPayable and settlement', () => {
+  it('[TC-ADAPTER-IT-004][BE-IT] keeps the What-If simulator isolated from basePlan taxPayable and settlement', () => {
     const basePlan = toEasyPlan(SHAPE_FIXTURE.companies, SHAPE_FIXTURE.deductions);
     const recalculate = createEasySimulatorRecalculate(
       SHAPE_FIXTURE.companies,
@@ -196,7 +196,7 @@ describe('easyTaxAdapter — Display, Round-Trip, Edit, and Legacy V2 Compatibil
     expect(basePlan.settlement.taxDiff).toBe(5590);
   });
 
-  it('loads legacy V2 localStorage data blobs without error', () => {
+  it('[TC-ADAPTER-IT-005][BE-IT] loads legacy V2 localStorage data blobs without error', () => {
     const v2SavedBlob = JSON.parse(
       JSON.stringify({
         companies: LEGACY_V2_SAMPLE_FIXTURE.companies,
@@ -221,7 +221,7 @@ describe('easyTaxAdapter — Display, Round-Trip, Edit, and Legacy V2 Compatibil
     expect(easyPlan.settlement.taxDiff).toBe(directPlan.settlementDiff);
   });
 
-  it('creates next company and builds AI prompt and URLs accurately', () => {
+  it('[TC-ADAPTER-IT-006][BE-IT] creates next company and builds AI prompt and URLs accurately', () => {
     const nextComp = createNextTpCompany(
       [{ name: 'First Co', baseSalary: '55000', startMonth: 1, endMonth: 6, pvdRateEmp: '5', pvdRateCo: '5' }],
       STRINGS.LBL_COMPANY_NAME
@@ -253,7 +253,7 @@ describe('easyTaxAdapter — Display, Round-Trip, Edit, and Legacy V2 Compatibil
 describe('easyTaxAdapter — pension insurance, NSF (gpf), retirement pool and tax waterfall', () => {
   const tax = (ded) => calculateTaxPlan(SHAPE_FIXTURE.companies, ded, 0, 0, 0).taxPayable;
 
-  it('maps Tax-Planner gpf to the shared nsf field and back', () => {
+  it('[TC-ADAPTER-IT-007][BE-IT] maps Tax-Planner gpf to the shared nsf field and back', () => {
     const ded = { ...SHAPE_FIXTURE.deductions, pensionInsurance: 50000, gpf: 20000 };
     expect(toEasyDeductions(ded)).toMatchObject({ pensionInsurance: 50000, nsf: 20000 });
     const back = fromEasyDeductions({ ...toEasyDeductions(ded), nsf: 25000 }, ded);
@@ -261,7 +261,7 @@ describe('easyTaxAdapter — pension insurance, NSF (gpf), retirement pool and t
     expect(applyEasyDeductionUpdate(ded, 'nsf', 10000).gpf).toBe(10000);
   });
 
-  it('each field changes the tax and reverting restores it exactly', () => {
+  it('[TC-ADAPTER-IT-008][BE-IT] each field changes the tax and reverting restores it exactly', () => {
     const base = SHAPE_FIXTURE.deductions;
     const t0 = tax(base);
     const pen = applyEasyDeductionUpdate(base, 'pensionInsurance', 100000);
@@ -272,7 +272,7 @@ describe('easyTaxAdapter — pension insurance, NSF (gpf), retirement pool and t
     expect(tax(applyEasyDeductionUpdate(nsf, 'nsf', base.gpf))).toBe(t0);
   });
 
-  it('the pool card model matches the engine and counts pension and NSF', () => {
+  it('[TC-ADAPTER-IT-009][BE-IT] the pool card model matches the engine and counts pension and NSF', () => {
     // Pension insurance first fills the unused life-insurance room (100,000 - 12,000 - 18,000 = 70,000);
     // only the 30,000 above that counts in the retirement pool, plus 20,000 of NSF.
     const ded = { ...SHAPE_FIXTURE.deductions, pensionInsurance: 100000, gpf: 20000 };
@@ -284,7 +284,7 @@ describe('easyTaxAdapter — pension insurance, NSF (gpf), retirement pool and t
     expect(plan.pool.remain).toBe(plan.retirementPoolRemain);
   });
 
-  it('the waterfall lines add up to the net income and end at the plan tax', () => {
+  it('[TC-ADAPTER-IT-010][BE-IT] the waterfall lines add up to the net income and end at the plan tax', () => {
     const plan = toEasyPlan(SHAPE_FIXTURE.companies, { ...SHAPE_FIXTURE.deductions, pensionInsurance: 60000 });
     const w = plan.waterfall;
     const allowances = w.items.reduce((sum, i) => sum + i.amount, 0);

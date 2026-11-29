@@ -14,7 +14,7 @@ test.describe('@Critical [TS-TAX-WEB] Tax Planner Browser E2E User Journeys & Ea
     await taxPage.gotoAndReset();
   });
 
-  test('[TC-TAX-WEB-001] Single Employer, Bracket 10%, Zero Insurance, RMF Drop to 5% @Feature @High @Scenario', async () => {
+  test('[TC-TAX-WEB-001][FE-IT] Single Employer, Bracket 10%, Zero Insurance, RMF Drop to 5% @Feature @High @Scenario', async () => {
     await taxPage.fillBaseSalary(38000);
     await taxPage.fillPvdRate(3);
     await taxPage.fillFixedBonusMonths(1);
@@ -24,7 +24,7 @@ test.describe('@Critical [TS-TAX-WEB] Tax Planner Browser E2E User Journeys & Ea
     await taxPage.expectRmfDropRecommendation('5%');
   });
 
-  test('[TC-TAX-WEB-002] Single Employer, Bracket 15%, Partial Insurance (Life 30k + Health 15k) @Feature @High @Scenario', async () => {
+  test('[TC-TAX-WEB-002][FE-IT] Single Employer, Bracket 15%, Partial Insurance (Life 30k + Health 15k) @Feature @High @Scenario', async () => {
     await taxPage.fillBaseSalary(65000);
     await taxPage.fillPvdRate(5);
     await taxPage.setInsurance({ life: 30000, health: 15000 });
@@ -33,7 +33,7 @@ test.describe('@Critical [TS-TAX-WEB] Tax Planner Browser E2E User Journeys & Ea
     await taxPage.expectRmfDropRecommendation('10%');
   });
 
-  test('[TC-TAX-WEB-003] Job Switcher (2 Employers), Combined Income & 2569 Social Security Cap @Feature @High @Scenario', async () => {
+  test('[TC-TAX-WEB-003][FE-IT] Job Switcher (2 Employers), Combined Income & 2569 Social Security Cap @Feature @High @Scenario', async () => {
     await taxPage.fillBaseSalary(52000);
     await taxPage.fillPvdRate(5);
     await taxPage.setEmploymentPeriod(1, 6);
@@ -49,7 +49,7 @@ test.describe('@Critical [TS-TAX-WEB] Tax Planner Browser E2E User Journeys & Ea
     await taxPage.expectActiveLadderRate('10%');
   });
 
-  test('[TC-TAX-WEB-004] Legacy V2 Saved Data & Pension Overflow into Retirement Pool Card @Feature @Medium @Scenario', async () => {
+  test('[TC-TAX-WEB-004][FE-IT] Legacy V2 Saved Data & Pension Overflow into Retirement Pool Card @Feature @Medium @Scenario', async () => {
     const overflowScenario = SCENARIOS.find((s) => s.id === 'case-14');
     await taxPage.loadV2Fixture(overflowScenario);
 
@@ -58,22 +58,24 @@ test.describe('@Critical [TS-TAX-WEB] Tax Planner Browser E2E User Journeys & Ea
     await expect(taxPage.retirementPoolCard).toContainText('101,000');
 
     await taxPage.loadV2Fixture(LEGACY_V2_SAMPLE_FIXTURE);
-    await expect(taxPage.page.locator('#inputSalary-0')).toHaveValue('40,000');
-    await expect(taxPage.page.locator('#inputSalary-1')).toHaveValue('48,000');
+    await taxPage.goToStep(1);
+    await expect(taxPage.salaryInput(0)).toHaveValue('40,000');
+    await expect(taxPage.salaryInput(1)).toHaveValue('48,000');
   });
 
-  test('[TC-TAX-WEB-005] Real-shaped Fixture Display, Round-Trip, and Every-Field Edit & Revert @Critical @Scenario', async ({ page }) => {
+  test('[TC-TAX-WEB-005][FE-IT] Real-shaped Fixture Display, Round-Trip, and Every-Field Edit & Revert @Critical @Scenario', async ({ page }) => {
     await taxPage.loadV2Fixture(SHAPE_FIXTURE);
 
     // 1. Display check on Step 1
-    await expect(page.locator('#inputSalary-0')).toHaveValue('52,000');
-    await expect(page.locator('#inputPvdEmp-0')).toHaveValue('3');
+    await taxPage.goToStep(1);
+    await expect(taxPage.salaryInput(0)).toHaveValue('52,000');
+    await expect(taxPage.pvdInput(0)).toHaveValue('3');
 
     await taxPage.ensureCompanyOptionsOpen(0);
-    await expect(page.locator('#inputRaiseMonth-0')).toHaveValue('3');
-    await expect(page.locator('#inputRaiseSalary-0')).toHaveValue('54,500');
-    await expect(page.locator('#inputBonus-0')).toHaveValue('109,000');
-    await expect(page.locator('#inputOtherIncome-0')).toHaveValue('19,700');
+    await expect(taxPage.raiseMonthInput(0)).toHaveValue('3');
+    await expect(taxPage.raiseSalaryInput(0)).toHaveValue('54,500');
+    await expect(taxPage.bonusInput(0)).toHaveValue('109,000');
+    await expect(taxPage.otherIncomeInput(0)).toHaveValue('19,700');
 
     // Sticky bar shows tax ฿35,410 and refund +฿5,590
     await expect(taxPage.stickyTaxMeta).toContainText('฿35,410');
@@ -129,13 +131,14 @@ test.describe('@Critical [TS-TAX-WEB] Tax Planner Browser E2E User Journeys & Ea
     await expect(taxPage.stickyResultValue).toContainText('+฿5,590');
   });
 
-  test('[TC-TAX-WEB-006] Sticky Bottom Bar, Responsive Viewports (360/390/768/1024), and Light/Dark Readability @Critical @Scenario', async ({ page }) => {
+  test('[TC-TAX-WEB-006][FE-IT] Sticky Bottom Bar, Responsive Viewports (360/390/768/1024), and Light/Dark Readability @Critical @Scenario', async ({ page }) => {
     const consoleErrors = [];
     page.on('console', (msg) => {
       if (msg.type() === 'error') consoleErrors.push(msg.text());
     });
 
     await taxPage.loadV2Fixture(SHAPE_FIXTURE);
+    await taxPage.goToStep(1);
 
     for (const width of [360, 390, 768, 1024]) {
       await page.setViewportSize({ width, height: 844 });
@@ -165,10 +168,9 @@ test.describe('@Critical [TS-TAX-WEB] Tax Planner Browser E2E User Journeys & Ea
       if (expectedTheme === 'dark') {
         await taxPage.toggleThemeBtn.click();
       }
-      await expect(page.locator('html')).toHaveAttribute('data-theme', expectedTheme);
+      await taxPage.expectTheme(expectedTheme);
 
-      const salaryInput = page.locator('#inputSalary-0');
-      await salaryInput.focus();
+      await taxPage.salaryInput(0).focus();
 
       const uiReadability = await page.evaluate(() => {
         const box = document.getElementById('inputSalary-0').closest('.money-input');
@@ -194,7 +196,7 @@ test.describe('@Critical [TS-TAX-WEB] Tax Planner Browser E2E User Journeys & Ea
     expect(consoleErrors).toEqual([]);
   });
 
-  test('[TC-TAX-WEB-007] Guided Tour Spotlights Inside Screen at 390x844 and 1024x800 @Critical @Scenario', async ({ page }) => {
+  test('[TC-TAX-WEB-007][FE-IT] Guided Tour Spotlights Inside Screen at 390x844 and 1024x800 @Critical @Scenario', async ({ page }) => {
     await taxPage.loadV2Fixture(SHAPE_FIXTURE);
 
     for (const vp of [
@@ -227,37 +229,22 @@ test.describe('@Critical [TS-TAX-WEB] Tax Planner Browser E2E User Journeys & Ea
     }
   });
 
-  test('[TC-TAX-WEB-008] Pension insurance and NSF tiles move the tax, feed the pool card, and the summary shows the tax table @Critical @Scenario', async ({ page }) => {
+  test('[TC-TAX-WEB-008][FE-IT] Pension insurance and NSF tiles move the tax, feed the pool card, and the summary shows the tax table @Critical @Scenario', async () => {
     await taxPage.loadV2Fixture(SHAPE_FIXTURE);
     const taxText = () => taxPage.stickyTaxMeta.innerText();
     const baseTax = await taxText();
-    const pool = page.getByTestId('retirement-pool-card');
-    const poolUsed = async () => Number((await pool.locator('#poolUsed').innerText()).replace(/[^0-9]/g, ''));
+    const before = await taxPage.poolUsedAmount();
 
-    await taxPage.goToStep(4);
-    await expect(pool).toBeVisible();
-    const before = await poolUsed();
-
-    await taxPage.goToStep(3);
-    await expect(page.locator('#inputPension')).toBeVisible();
-    await page.locator('#inputPension').fill('100,000');
-    await page.locator('#inputNsf').fill('20,000');
+    await taxPage.setPensionAndNsf('100,000', '20,000');
     await expect.poll(taxText).not.toBe(baseTax);
 
-    await taxPage.goToStep(4);
     // pension fills the 70,000 unused life-insurance room first: +30,000 here, +20,000 NSF
-    await expect.poll(poolUsed).toBe(before + 50000);
+    await expect.poll(() => taxPage.poolUsedAmount()).toBe(before + 50000);
 
-    await taxPage.goToStep(3);
-    await page.locator('#inputPension').fill('0');
-    await page.locator('#inputNsf').fill('0');
+    await taxPage.setPensionAndNsf('0', '0');
     await expect.poll(taxText).toBe(baseTax);
 
-    await taxPage.goToStep(6);
-    await page.getByRole('button', { name: /บันทึกและดูสรุป/ }).first().click();
-    const waterfall = page.getByTestId('tax-waterfall');
-    await expect(waterfall).toBeVisible();
-    await waterfall.locator('summary').click();
-    await expect(waterfall.locator('#waterfall')).toContainText('฿35,410');
+    const waterfall = await taxPage.openSummaryWaterfall();
+    await expect(waterfall).toContainText('฿35,410');
   });
 });

@@ -54,6 +54,14 @@ export class TaxPlannerPage {
     this.retirementPoolCard = page.locator('[data-testid="retirement-pool-card"]');
     this.taxDetailsCard = page.locator('[data-testid="tax-details-card"]');
 
+    // Document, Step 3 extra tiles, pool card and summary
+    this.htmlRoot = page.locator('html');
+    this.pensionInput = page.locator('#inputPension');
+    this.nsfInput = page.locator('#inputNsf');
+    this.poolUsedText = this.retirementPoolCard.locator('#poolUsed');
+    this.saveAndViewSummaryBtn = page.getByRole('button', { name: /บันทึกและดูสรุป/ }).first();
+    this.taxWaterfall = page.getByTestId('tax-waterfall');
+
     // Tour Layer
     this.tourOverlay = page.locator('#tourLayer');
     this.tourSpot = page.locator('#tourSpot');
@@ -103,6 +111,11 @@ export class TaxPlannerPage {
    * @param {number} stepNumber
    */
   async goToStep(stepNumber) {
+    // A saved plan reopens in summary mode, where the wizard stepper is not rendered.
+    if (!(await this.wizardStepper.isVisible())) {
+      await this.toggleModeBtn.click();
+      await expect(this.wizardStepper).toBeVisible();
+    }
     const stepBtn = this.wizardStepper.locator(`.step-btn[data-step="${stepNumber}"]`);
     await stepBtn.click();
   }
@@ -127,7 +140,7 @@ export class TaxPlannerPage {
    */
   async fillBaseSalary(salary, idx = this.activeCompanyIndex) {
     await this.goToStep(1);
-    const input = this.page.locator(`#inputSalary-${idx}`);
+    const input = this.salaryInput(idx);
     await input.fill(String(salary));
     await input.blur();
   }
@@ -294,5 +307,42 @@ export class TaxPlannerPage {
   async expectRetirementPoolVisible() {
     await this.goToStep(4);
     await expect(this.retirementPoolCard).toBeVisible();
+  }
+
+  // Step 1 company field locators (per company card index)
+  salaryInput(idx = 0) { return this.page.locator(`#inputSalary-${idx}`); }
+  pvdInput(idx = 0) { return this.page.locator(`#inputPvdEmp-${idx}`); }
+  raiseMonthInput(idx = 0) { return this.page.locator(`#inputRaiseMonth-${idx}`); }
+  raiseSalaryInput(idx = 0) { return this.page.locator(`#inputRaiseSalary-${idx}`); }
+  bonusInput(idx = 0) { return this.page.locator(`#inputBonus-${idx}`); }
+  otherIncomeInput(idx = 0) { return this.page.locator(`#inputOtherIncome-${idx}`); }
+
+  /** Asserts the theme attribute on the document root. */
+  async expectTheme(theme) {
+    await expect(this.htmlRoot).toHaveAttribute('data-theme', theme);
+  }
+
+  /** Sets the pension-insurance and NSF tiles on Step 3 (strings keep the thousands format). */
+  async setPensionAndNsf(pension, nsf) {
+    await this.goToStep(3);
+    await expect(this.pensionInput).toBeVisible();
+    await this.pensionInput.fill(pension);
+    await this.nsfInput.fill(nsf);
+  }
+
+  /** Retirement pool "used" amount on Step 4 as a number. */
+  async poolUsedAmount() {
+    await this.goToStep(4);
+    await expect(this.retirementPoolCard).toBeVisible();
+    return Number((await this.poolUsedText.innerText()).replace(/[^0-9]/g, ''));
+  }
+
+  /** Saves from Step 6 and opens the collapsible tax waterfall in the summary. */
+  async openSummaryWaterfall() {
+    await this.goToStep(6);
+    await this.saveAndViewSummaryBtn.click();
+    await expect(this.taxWaterfall).toBeVisible();
+    await this.taxWaterfall.locator('summary').click();
+    return this.taxWaterfall.locator('#waterfall');
   }
 }

@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { OtherIncomePage } from '../pages/otherIncome/OtherIncomePage.js';
 import { OTHER_INCOME_JOURNEY } from '../fixtures/otherIncome/scenarios.data.js';
 
-test('[FE-IT][Success] other income updates the annual tax and survives reload', async ({ page }) => {
+test('[TC-OTHER-WEB-001][FE-IT][Success] other income updates the annual tax and survives reload', async ({ page }) => {
   const taxPage = new OtherIncomePage(page);
   await taxPage.gotoAndReset();
   await taxPage.fillBaseSalary(OTHER_INCOME_JOURNEY.monthlySalary);
@@ -16,7 +16,7 @@ test('[FE-IT][Success] other income updates the annual tax and survives reload',
   await expect(taxPage.incomeSummary).toContainText('200,000');
 });
 
-test('[FE-IT][Edge] changing the income type to 40(5) keeps the page rendering and updates the tax', async ({ page }) => {
+test('[TC-OTHER-WEB-002][FE-IT][Edge] changing the income type to 40(5) keeps the page rendering and updates the tax', async ({ page }) => {
   const taxPage = new OtherIncomePage(page);
   await taxPage.gotoAndReset();
   await taxPage.fillBaseSalary(OTHER_INCOME_JOURNEY.monthlySalary);
@@ -30,7 +30,7 @@ test('[FE-IT][Edge] changing the income type to 40(5) keeps the page rendering a
   await taxPage.expectOtherIncomeFormStillRenders();
 });
 
-test('[FE-IT][Edge] withholding cannot exceed the gross amount of the entry', async ({ page }) => {
+test('[TC-OTHER-WEB-003][FE-IT][Edge] withholding cannot exceed the gross amount of the entry', async ({ page }) => {
   const taxPage = new OtherIncomePage(page);
   await taxPage.gotoAndReset();
   await taxPage.addFreelanceIncome({ income: 50000, withholding: 0 });
