@@ -1,5 +1,6 @@
 import { migrateOtherIncome } from './logic/migrateOtherIncome';
 import { getStorageItem, setStorageItem } from './io/storage.js';
+import { loadSavedPlan, restoreField } from './io/savedPlan.js';
 import React, { useState, useEffect, useMemo } from 'react';
 import { INITIAL_FLOW_STATE } from '@vit129/tax-ui';
 import EasyTaxApp from './ui/EasyTaxApp';
@@ -97,76 +98,39 @@ function cloneCompanies(list) {
 export default function App() {
   const taxYear = useMemo(() => getTaxYearMetadata(), []);
 
-  const [isSampleMode, setIsSampleMode] = useState(() => {
-    try {
-      const saved = getStorageItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        return Boolean(parsed.isSampleMode);
-      }
-    } catch {
-      // ignore
-    }
-    return true;
-  });
+  const [saved] = useState(() => loadSavedPlan(STORAGE_KEY));
 
-  const [theme, setTheme] = useState(() => {
-    try {
-      return getStorageItem(THEME_STORAGE_KEY) || 'light';
-    } catch {
-      return 'light';
-    }
-  });
+  const [isSampleMode, setIsSampleMode] = useState(() =>
+    restoreField(STORAGE_KEY, saved, (data) => Boolean(data.isSampleMode), () => true)
+  );
 
-  const [companies, setCompanies] = useState(() => {
-    try {
-      const saved = getStorageItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed.companies) && parsed.companies.length > 0) {
-          return cloneCompanies(parsed.companies);
-        }
-      }
-    } catch {
-      // ignore
-    }
-    return cloneCompanies(DEFAULT_SAMPLE_COMPANIES);
-  });
+  const [theme, setTheme] = useState(() => getStorageItem(THEME_STORAGE_KEY) || 'light');
 
-  const [deductions, setDeductions] = useState(() => {
-    try {
-      const saved = getStorageItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (parsed.deductions) {
-          return { ...EMPTY_DEDUCTIONS, ...parsed.deductions };
-        }
-      }
-    } catch {
-      // ignore
-    }
-    return { ...DEFAULT_SAMPLE_DEDUCTIONS };
-  });
+  const [companies, setCompanies] = useState(() =>
+    restoreField(
+      STORAGE_KEY,
+      saved,
+      (data) => cloneCompanies(Array.isArray(data.companies) && data.companies.length > 0 ? data.companies : DEFAULT_SAMPLE_COMPANIES),
+      () => cloneCompanies(DEFAULT_SAMPLE_COMPANIES)
+    )
+  );
 
-  const [foreignIncome, setForeignIncome] = useState(() => {
-    try {
-      const saved = getStorageItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        return evalNumber(parsed.foreignIncome);
-      }
-    } catch {
-      // ignore
-    }
-    return 0;
-  });
+  const [deductions, setDeductions] = useState(() =>
+    restoreField(
+      STORAGE_KEY,
+      saved,
+      (data) => (data.deductions ? { ...EMPTY_DEDUCTIONS, ...data.deductions } : { ...DEFAULT_SAMPLE_DEDUCTIONS }),
+      () => ({ ...DEFAULT_SAMPLE_DEDUCTIONS })
+    )
+  );
 
-  const [otherIncome, setOtherIncome] = useState(() => {
-    try {
-      const data = JSON.parse(getStorageItem(STORAGE_KEY) || '{}');
-      return migrateOtherIncome(data.otherIncome);
-    } catch { return []; }
-  });
+  const [foreignIncome, setForeignIncome] = useState(() =>
+    restoreField(STORAGE_KEY, saved, (data) => evalNumber(data.foreignIncome), () => 0)
+  );
+
+  const [otherIncome, setOtherIncome] = useState(() =>
+    restoreField(STORAGE_KEY, saved, (data) => migrateOtherIncome(data.otherIncome), () => [])
+  );
 
   const [flowState, setFlowState] = useState(() => ({
     ...INITIAL_FLOW_STATE,
@@ -190,8 +154,8 @@ export default function App() {
           isSampleMode,
         })
       );
-    } catch {
-      // ignore
+    } catch (error) {
+      console.warn('Plan could not be saved', error);
     }
   }, [companies, deductions, foreignIncome, otherIncome, isSampleMode]);
 
