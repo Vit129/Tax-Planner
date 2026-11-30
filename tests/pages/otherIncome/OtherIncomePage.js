@@ -62,6 +62,12 @@ export class OtherIncomePage extends TaxPlannerPage {
     return this.page.evaluate((k) => localStorage.getItem(k), key);
   }
 
+  actualExpense(index) { return this.page.getByTestId(`txt_otherIncomeActualExpense-${index}_taxPage`); }
+
+  get wizardTabList() { return this.page.locator('#wizardContainer [role="tablist"]'); }
+
+  get legacyPortalPanel() { return this.page.locator('.income-category-panel'); }
+
   legacyConfirm(index) { return this.page.getByTestId(`btn_otherIncomeLegacyConfirm-${index}_taxPage`); }
 
   async showSummary() {

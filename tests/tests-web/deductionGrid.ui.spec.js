@@ -12,7 +12,7 @@ test.describe('[TS-GRID] shared deduction grid inputs change the result', () => 
       await taxPage.gotoAndReset();
       await taxPage.fillBaseSalary(90000);
       await taxPage.goToStep(3);
-      const input = page.getByTestId(`txt_${field}_taxPage`);
+      const input = taxPage.deductionInput(field);
       const baselineAmount = await taxPage.stickyResultValue.textContent();
       await input.fill(value);
       await input.blur();

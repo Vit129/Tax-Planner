@@ -345,4 +345,6 @@ export class TaxPlannerPage {
     await this.taxWaterfall.locator('summary').click();
     return this.taxWaterfall.locator('#waterfall');
   }
+
+  deductionInput(field) { return this.page.getByTestId(`txt_${field}_taxPage`); }
 }
