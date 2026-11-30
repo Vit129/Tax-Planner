@@ -1,0 +1,23 @@
+tests/pages/otherIncome/OtherIncomePage.js
+  s_d68cefa2b1907e::t_cb13535fad7d5e 8-12,25,29,33,50-66
+tests/tests-web/deductionGrid.ui.spec.js
+  s_d68cefa2b1907e::t_a6e48c673aad19 1-25
+tests/tests-web/otherIncome.ui.spec.js
+  s_d68cefa2b1907e::t_862b16f0410423 25,40-74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "08b50dc99de39f40a69f7f89c881d6d16b222e02",
+  "prompts": {},
+  "sessions": {
+    "s_d68cefa2b1907e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f73dfa70-81f3-4ad6-8076-f0d479591f8e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Vit129 <vitosk129@gmail.com>"
+    }
+  }
+}
