@@ -1,0 +1,22 @@
+tests/fixtures/parity/extraCases.js
+  s_d68cefa2b1907e::t_193a9ba1bd762b 1-22
+  s_d68cefa2b1907e::t_e5b07ce97dc8b6 23
+tests/fixtures/parity/legacyEngineBaseline.json
+  s_d68cefa2b1907e::t_e724d38df43291 1-816
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "41ff3272a77c5493872d44ad3cd7a0a68fdc0264",
+  "prompts": {},
+  "sessions": {
+    "s_d68cefa2b1907e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f73dfa70-81f3-4ad6-8076-f0d479591f8e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Vit129 <vitosk129@gmail.com>"
+    }
+  }
+}
