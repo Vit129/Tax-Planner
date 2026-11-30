@@ -6,15 +6,12 @@ import {
   setMonthOther,
   evalNumber,
 } from '@vit129/thai-tax-core';
-import {
-  isCompanyActiveMonth,
-  getCompanyBaseSalaryAtMonth,
-  getCompanyMonthlySalaries,
-  getCompanyLastSalary,
-  getCompanyTotalIncome,
-} from './logic/companyLogic.js';
+import { getCompanyBaseSalaryAtMonth, getCompanyLastSalary } from './logic/companyLogic.js';
+import { toCoreCompany } from './logic/coreInputs.js';
 import { DEDUCTION_RULES, TAX_YEAR, TAX_YEAR_CE } from './config/taxRules.js';
 import { calculateTaxPlan, generateAiRmfPrompt } from './logic/taxLogic.js';
+
+export { toCoreCompany };
 import { buildRetirementPoolView, buildTaxWaterfall } from '@vit129/tax-ui';
 
 // The shared package owns the monthly-income helpers; re-exported so the app and its tests import one place.
@@ -30,63 +27,6 @@ const AI_CHAT_URL_PREFIX = Object.freeze({
   gpt: 'https://chatgpt.com/?q=',
   claude: 'https://claude.ai/new?q=',
 });
-
-/**
- * Converts a Tax-Planner company object into the shared CoreCompany shape
- * expected by @vit129/tax-ui and @vit129/thai-tax-core (with sparse months{}).
- */
-export function toCoreCompany(tpCompany) {
-  const c = tpCompany || {};
-  const startMonth = Math.max(1, Math.min(12, Math.round(evalNumber(c.startMonth)) || 1));
-  const endMonth = Math.max(1, Math.min(12, Math.round(evalNumber(c.endMonth)) || 12));
-  const salaries = getCompanyMonthlySalaries(c);
-
-  const dense = salaries.map((sal, idx) => {
-    const m = idx + 1;
-    const ot = isCompanyActiveMonth(c, m)
-      ? evalNumber(c.otMonthly?.[m] ?? c.otMonthly?.[String(m)])
-      : 0;
-    return {
-      salary: sal,
-      totalIncome: sal + ot,
-    };
-  });
-
-  const months = {};
-  dense.forEach((d, idx) => {
-    const prev = idx > 0 ? dense[idx - 1] : null;
-    if (!prev || prev.salary !== d.salary || prev.totalIncome !== d.totalIncome) {
-      months[String(idx + 1)] = { salary: d.salary, totalIncome: d.totalIncome };
-    }
-  });
-
-  const last = dense[11] || { salary: 0, totalIncome: 0 };
-  const whRaw = String(c.withholdingTax ?? '').trim();
-  const withholdingTax = whRaw === '' ? null : evalNumber(whRaw);
-
-  const bonusFixMonths = evalNumber(c.bonusFixedMonths ?? c.bonusFixMonths);
-  const bonusPerformance = evalNumber(c.bonusVariable) + evalNumber(c.bonusPerformance);
-  const pvdEmpRate = evalNumber(c.pvdRateEmp ?? c.pvdEmpRate);
-  const pvdCoRate = evalNumber(c.pvdRateCo ?? c.pvdCoRate);
-  const compIncome = getCompanyTotalIncome(c);
-
-  return {
-    ...(c.id != null ? { id: c.id } : {}),
-    name: c.name ?? '',
-    months,
-    monthlySalary: last.salary,
-    totalMonthlyIncome: last.totalIncome,
-    startMonth,
-    endMonth,
-    bonusFixMonths,
-    bonusPerformance,
-    bonusVariable: 0,
-    pvdEmpRate,
-    pvdCoRate,
-    withholdingTax,
-    compIncome,
-  };
-}
 
 /**
  * Converts an edited shared CoreCompany back into Tax-Planner's saved company format.
@@ -229,6 +169,14 @@ export function toEasyDeductions(tpDeductions = {}) {
     pensionInsurance: evalNumber(d.pensionInsurance),
     // Tax-Planner calls the National Savings Fund `gpf`; the shared model and tax-core call it `nsf`.
     nsf: evalNumber(d.gpf ?? d.nsf),
+    // Inputs the shared grid shows; older saved plans used other key names for three of them.
+    children2: evalNumber(d.children2 ?? d.children2018PlusCount),
+    disabledCare: evalNumber(d.disabledCare ?? d.disabledCareCount),
+    antenatalCare: evalNumber(d.antenatalCare),
+    spouseLifeInsurance: evalNumber(d.spouseLifeInsurance),
+    donationEdu: evalNumber(d.donationEdu ?? d.donationEducation),
+    donationParty: evalNumber(d.donationParty),
+    pvdManual: evalNumber(d.pvdManual),
   };
 }
 
@@ -336,7 +284,7 @@ export function hasTaxSummaryData(tpCompanies = [], tpDeductions = {}, foreignIn
     typeof value === 'boolean' ? value : evalNumber(value) > 0
   );
   const hasOtherIncome = otherIncome.some((item) =>
-    evalNumber(item?.gross) > 0 || evalNumber(item?.withholding) > 0
+    evalNumber(item?.amount) > 0 || evalNumber(item?.withholdingTax) > 0
   );
 
   return hasCompanyData || hasDeductions || evalNumber(foreignIncome) > 0 || hasOtherIncome;
@@ -520,5 +468,4 @@ export function buildAiChatUrl(provider, prompt) {
 }
 
 // UI reaches logic only through this adapter (see ARCHITECTURE.md).
-export { resetEntryForType, resetEntryForKind } from './logic/otherIncomeEntryRules.js';
 export { formatBaht } from './logic/evalExpression.js';

@@ -1,12 +1,12 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import {
   TaxEasyApp,
+  TaxIncomeTabs,
   buildSimulatorModel,
   isSampleBannerVisible,
 } from '@vit129/tax-ui';
 import STRINGS from '../config/strings';
 import OtherIncomeSummary from './OtherIncomeSummary';
-import IncomeCategoryTabs from './IncomeCategoryTabs';
 import COLORS from '../config/colors';
 import TYPOGRAPHY from '../config/typography';
 import {
@@ -43,7 +43,6 @@ export default function EasyTaxApp({
   onOpenAi,
 }) {
   const isDark = theme === 'dark';
-  const [incomeTab, setIncomeTab] = useState('salary');
 
   const easyInputs = useMemo(
     () => toEasyInputs(companies, deductions),
@@ -81,7 +80,7 @@ export default function EasyTaxApp({
 
 
   return (
-    <div className="easy-tax-shell planner-income-step" data-theme={theme} data-income-tab={incomeTab}>
+    <div className="easy-tax-shell" data-theme={theme}>
       <div
         style={{
           width: '100%',
@@ -125,14 +124,10 @@ export default function EasyTaxApp({
         </button>
       </div>
 
-      <IncomeCategoryTabs
-        active={flowState?.currentStep === 1 && !flowState?.isSummaryMode}
-        entries={otherIncome}
-        onChange={onChangeOtherIncome}
-        tab={incomeTab}
-        onSelectTab={setIncomeTab}
-      />
       <TaxEasyApp
+        renderIncomeStep={(salary) => (
+          <TaxIncomeTabs salary={salary} entries={otherIncome} onChange={onChangeOtherIncome} labels={labels} />
+        )}
         incomeSummary={<OtherIncomeSummary plan={easyPlan} />}
         inputs={easyInputs}
         plan={easyPlan}

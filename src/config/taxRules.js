@@ -3,33 +3,6 @@ import STRINGS from './strings.js';
 export const TAX_YEAR = 2569;
 export const TAX_YEAR_CE = TAX_YEAR - 543;
 
-// Method 2 of the annual income tax: a flat rate on assessable income other than 40(1).
-export const INCOME_TAX_METHOD_TWO = {
-  MIN_INCOME: 120000,
-  RATE: 0.005,
-  EXEMPT_MAX_TAX: 5000,
-};
-
-// Standard (lump-sum) expense rates for other-income types 40(3), 40(5), 40(6) and 40(7).
-export const STANDARD_EXPENSE_RATES = {
-  RIGHTS_40_3: 0.5,
-  RENT_40_5: { building: 0.3, agri: 0.2, nonAgri: 0.15, vehicle: 0.3, other: 0.1, hirePurchaseBreach: 0.2 },
-  PROFESSION_40_6: 0.3,
-  PROFESSION_40_6_SPECIAL: 0.6,
-  CONTRACTOR_40_7: 0.6,
-};
-
-export const TAX_BRACKETS = [
-  { min: 0,       max: 150000,   rate: 0,    cumulative: 0 },
-  { min: 150001,  max: 300000,   rate: 0.05, cumulative: 7500 },
-  { min: 300001,  max: 500000,   rate: 0.10, cumulative: 27500 },
-  { min: 500001,  max: 750000,   rate: 0.15, cumulative: 65000 },
-  { min: 750001,  max: 1000000,  rate: 0.20, cumulative: 115000 },
-  { min: 1000001, max: 2000000,  rate: 0.25, cumulative: 365000 },
-  { min: 2000001, max: 5000000,  rate: 0.30, cumulative: 1265000 },
-  { min: 5000001, max: Infinity, rate: 0.35, cumulative: Infinity },
-];
-
 export const BRACKET_RATES_PCT = [0, 5, 10, 15, 20, 25, 30, 35];
 
 export const DEDUCTION_RULES = {
