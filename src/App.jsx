@@ -1,6 +1,5 @@
-import { migrateOtherIncome } from './logic/migrateOtherIncome';
 import { getStorageItem, setStorageItem } from './io/storage.js';
-import { loadSavedPlan, restoreField } from './io/savedPlan.js';
+import { loadSavedPlan, restoreField, restoreOtherIncome } from './io/savedPlan.js';
 import React, { useState, useEffect, useMemo } from 'react';
 import { INITIAL_FLOW_STATE } from '@vit129/tax-ui';
 import EasyTaxApp from './ui/EasyTaxApp';
@@ -128,9 +127,7 @@ export default function App() {
     restoreField(STORAGE_KEY, saved, (data) => evalNumber(data.foreignIncome), () => 0)
   );
 
-  const [otherIncome, setOtherIncome] = useState(() =>
-    restoreField(STORAGE_KEY, saved, (data) => migrateOtherIncome(data.otherIncome), () => [])
-  );
+  const [otherIncome, setOtherIncome] = useState(() => restoreOtherIncome(STORAGE_KEY, saved));
 
   const [flowState, setFlowState] = useState(() => ({
     ...INITIAL_FLOW_STATE,
@@ -150,7 +147,7 @@ export default function App() {
           companies,
           deductions,
           foreignIncome,
-          otherIncome,
+          otherIncomes: otherIncome,
           isSampleMode,
         })
       );

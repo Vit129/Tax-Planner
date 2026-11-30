@@ -1,3 +1,4 @@
+import { migrateLegacyOtherIncome } from '@vit129/thai-tax-core';
 import { getStorageItem, setStorageItem } from './storage.js';
 
 // Keeps a raw copy of a saved plan that could not be restored, so the next save does not overwrite it.
@@ -28,4 +29,21 @@ export function restoreField(key, saved, step, fallback) {
     backupSavedPlan(key, saved.raw, error.message);
     return fallback();
   }
+}
+
+// Entries saved in the old Tax-Planner shape are converted once to the shared core shape. Rows the converter cannot
+// represent are dropped, so the raw legacy blob is kept under `${key}_LEGACY_OTHER_INCOME` (never overwritten).
+export function restoreOtherIncome(key, saved) {
+  return restoreField(
+    key,
+    saved,
+    (data) => {
+      if (Array.isArray(data.otherIncomes)) return data.otherIncomes.filter((item) => item && typeof item === 'object');
+      if (!Array.isArray(data.otherIncome) || data.otherIncome.length === 0) return [];
+      const backupKey = `${key}_LEGACY_OTHER_INCOME`;
+      if (getStorageItem(backupKey) === null) setStorageItem(backupKey, JSON.stringify(data.otherIncome));
+      return migrateLegacyOtherIncome(data.otherIncome);
+    },
+    () => []
+  );
 }
