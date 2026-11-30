@@ -1,0 +1,19 @@
+ARCHITECTURE.md
+  s_d68cefa2b1907e::t_3b2e5155890fff 33-35,37-38,41,64-65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "07419415758d7272129cb9cb5702ef78f368f27c",
+  "prompts": {},
+  "sessions": {
+    "s_d68cefa2b1907e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f73dfa70-81f3-4ad6-8076-f0d479591f8e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Vit129 <vitosk129@gmail.com>"
+    }
+  }
+}
