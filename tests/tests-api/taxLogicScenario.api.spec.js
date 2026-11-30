@@ -19,7 +19,7 @@ import { SCENARIOS, SHAPE_FIXTURE, LEGACY_V2_SAMPLE_FIXTURE } from '../fixtures/
 
 test.describe('@Critical [TS-TAX-API] Tax Mathematical Engine & RMF Logic Scenarios', () => {
   for (const sc of SCENARIOS) {
-    test(`[TC-TAX-API-${String(sc.id).replace('case-', '')}] ${sc.title} @Feature @Critical @Scenario`, async () => {
+    test(`[TC-TAX-API-${String(sc.id).replace('case-', '')}][BE-UT] ${sc.title} @Feature @Critical @Scenario`, async () => {
       const plan = calculateTaxPlan(sc.companies, sc.deductions);
 
       // 1. Verify Income & Expense Capping (50% max 100k)
@@ -81,7 +81,7 @@ test.describe('@Critical [TS-TAX-API] Tax Mathematical Engine & RMF Logic Scenar
     });
   }
 
-  test('[TC-TAX-API-SHAPE] Real-shaped fixture display, round-trip, edit & revert, and legacy V2 compatibility @Critical @Scenario', async () => {
+  test('[TC-TAX-API-SHAPE][BE-UT] Real-shaped fixture display, round-trip, edit & revert, and legacy V2 compatibility @Critical @Scenario', async () => {
     const [tpComp] = SHAPE_FIXTURE.companies;
     const core = toCoreCompany(tpComp);
     const exp = SHAPE_FIXTURE.expectedDisplay;
@@ -121,5 +121,11 @@ test.describe('@Critical [TS-TAX-API] Tax Mathematical Engine & RMF Logic Scenar
         .taxPayable
     );
   });
-});
 
+  test('[TC-TAX-API-NEG][BE-UT][Edge] negative control: a perturbed golden marginal rate is detected as a mismatch', async () => {
+    const sc = SCENARIOS[0];
+    const plan = calculateTaxPlan(sc.companies, sc.deductions);
+    expect(plan.marginalRate).toBe(sc.expected.marginalRate);
+    expect(() => expect(plan.marginalRate).toBe(sc.expected.marginalRate + 5)).toThrow();
+  });
+});

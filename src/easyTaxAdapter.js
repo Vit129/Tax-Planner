@@ -13,6 +13,7 @@ import {
   getCompanyLastSalary,
   getCompanyTotalIncome,
 } from './logic/companyLogic.js';
+import { DEDUCTION_RULES, TAX_YEAR, TAX_YEAR_CE } from './config/taxRules.js';
 import { calculateTaxPlan, generateAiRmfPrompt } from './logic/taxLogic.js';
 import { buildRetirementPoolView, buildTaxWaterfall } from '@vit129/tax-ui';
 
@@ -414,7 +415,7 @@ export function toEasyPlan(
       pvd: { cap: tpPlan.pvdCap, used: tpPlan.pvdUsed, remain: tpPlan.pvdRoom },
       thaiEsg: { cap: tpPlan.esgCap, used: tpPlan.esgUsed, remain: tpPlan.esgRoom },
       totalRetire: {
-        cap: 500000,
+        cap: DEDUCTION_RULES.RETIREMENT_POOL_CAP,
         used: tpPlan.retirementPoolUsed,
         remain: tpPlan.retirementPoolRemain,
       },
@@ -450,7 +451,7 @@ export function toEasyPlan(
     pvdEmp: tpPlan.pvdUsed,
     pvdCoYear: tpPlan.pvdCompany,
     pool: buildRetirementPoolView({
-      cap: 500000,
+      cap: DEDUCTION_RULES.RETIREMENT_POOL_CAP,
       parts: { rmf: tpPlan.rmfUsed, pvd: tpPlan.pvdUsed, pension: tpPlan.pensionUsed, nsf: tpPlan.gpfUsed },
       rmfCap: tpPlan.rmfCap,
       pvdCap: tpPlan.pvdCap,
@@ -501,8 +502,8 @@ export function buildEasyAiPrompt(
     held: hold,
     budget: effectiveBudget,
     monthsLeft: taxYear?.monthsLeft ?? monthsLeft,
-    ceYear: taxYear?.ce ?? 2026,
-    beYear: taxYear?.be ?? 2569,
+    ceYear: taxYear?.ce ?? TAX_YEAR_CE,
+    beYear: taxYear?.be ?? TAX_YEAR,
     marginalRatePct,
   });
 }
@@ -517,3 +518,7 @@ export function buildAiChatUrl(provider, prompt) {
   }
   return prefix + encodeURIComponent(prompt || '');
 }
+
+// UI reaches logic only through this adapter (see ARCHITECTURE.md).
+export { resetEntryForType, resetEntryForKind } from './logic/otherIncomeEntryRules.js';
+export { formatBaht } from './logic/evalExpression.js';

@@ -8,7 +8,7 @@ import {
 } from '../src/logic/taxLogic.js';
 
 describe('taxLogic', () => {
-  it('calculates tax brackets according to Thai Revenue rules', () => {
+  it('[TC-TAXLOGIC-UT-001][BE-UT] calculates tax brackets according to Thai Revenue rules', () => {
     expect(calculateProgressiveTax(150000)).toBe(0);
     expect(calculateProgressiveTax(300000)).toBe(7500);
     expect(calculateProgressiveTax(500000)).toBe(27500);
@@ -16,7 +16,7 @@ describe('taxLogic', () => {
     expect(calculateProgressiveTax(1000000)).toBe(115000);
   });
 
-  it('determines marginal tax rate and bracket floor correctly', () => {
+  it('[TC-TAXLOGIC-UT-002][BE-UT] determines marginal tax rate and bracket floor correctly', () => {
     expect(getMarginalTaxRate(120000)).toBe(0);
     expect(getMarginalTaxRate(200000)).toBe(0.05);
     expect(getMarginalTaxRate(400000)).toBe(0.10);
@@ -27,7 +27,7 @@ describe('taxLogic', () => {
     expect(getBracketFloor(300000)).toBe(150000);
   });
 
-  it('calculates full tax plan, sub-caps, and refund/payable accurately', () => {
+  it('[TC-TAXLOGIC-UT-003][BE-UT] calculates full tax plan, sub-caps, and refund/payable accurately', () => {
     const companies = [
       {
         name: 'Alpha Tech',
@@ -64,7 +64,7 @@ describe('taxLogic', () => {
     expect(plan.recommendedRmf).toBe(23501); // 523,500 - 500,000 + 1
   });
 
-  it('caps solar rooftop deduction at 200,000 baht', () => {
+  it('[TC-TAXLOGIC-UT-004][BE-UT] caps solar rooftop deduction at 200,000 baht', () => {
     const companies = [
       {
         name: 'Alpha Tech',
@@ -79,7 +79,7 @@ describe('taxLogic', () => {
     expect(solarItem.amount).toBe(200000);
   });
 
-  it('generates Thai AI RMF prompt with portfolio holdings and budget', () => {
+  it('[TC-TAXLOGIC-UT-005][BE-UT] generates Thai AI RMF prompt with portfolio holdings and budget', () => {
     const prompt = generateAiRmfPrompt({
       house: 'SCB',
       focus: 'หุ้นโลก',

@@ -22,6 +22,42 @@ The application uses six layers. Dependencies point inward toward configuration 
 - Literal font-size and font-family values belong in `src/config/typography.js`; styles consume typography tokens or CSS variables.
 - Check changes by reviewing them against this layer table. To find direct browser-storage access, run `rg -n 'localStorage' src`; access should remain in `src/io/`.
 
+## Directory layout
+
+```
+src/
+  main.jsx, App.jsx            composition: state, persistence, handlers
+  easyTaxAdapter.js            app state <-> tax-core / tax-ui; the UI's only door into logic
+  config/                      strings, colors, typography, taxRules (brackets, deduction and method constants)
+  logic/                       pure calculations
+    taxLogic.js                progressive tax, plan, RMF advice
+    companyLogic.js            per-company monthly salary, bonus, PVD, social security
+    otherIncome.js             40(2)-40(8) other-income summary and validation
+    otherIncomeEntryRules.js   field resets when an other-income entry changes type or kind
+    migrateOtherIncome.js      legacy saved-entry normalization
+    incomeTaxMethods.js        method 1 vs method 2 annual tax comparison
+    evalExpression.js          re-exports shared formatting and expression helpers
+  io/                          storage.js (localStorage access), savedPlan.js (restore + raw backup on failure)
+  ui/                          EasyTaxApp, IncomeCategoryTabs, OtherIncomeStep, OtherIncomeSummary, shared/
+tests/
+  *.test.js                    Vitest unit and integration tests
+  fixtures/                    shared scenario data (taxLogic, otherIncome)
+  pages/                       Playwright page objects (taxLogic, otherIncome)
+  tests-api/                   headless engine scenario specs (Playwright runner)
+  tests-web/                   browser end-to-end specs (Playwright runner)
+```
+
+## BE vs FE mapping
+
+Test titles carry a `[LAYER-KIND]` tag (`BE|FE` x `BL|UT|IT`, see the Dev + QA pattern).
+
+| Tag layer | Folders | Covered by |
+|---|---|---|
+| BE | `src/logic/`, `src/config/`, `src/io/` | Vitest `tests/*.test.js`, `tests/tests-api/` |
+| FE | `src/ui/`, `src/App.jsx` (composition) | `tests/tests-web/` through the page objects in `tests/pages/` |
+
+`src/easyTaxAdapter.js` is BE code (pure mapping) that the FE calls; test it as `[BE-IT]`.
+
 ## Application wiring
 
 `src/main.jsx` imports `src/App.jsx`, applies the theme variables from `src/config/colors.js`, and mounts the React root. `src/App.jsx` owns top-level app state, uses `src/io/storage.js` for persistence, calls logic and adapter functions, and passes state and handlers to `src/ui/EasyTaxApp.jsx`. There is no `src/ui/App.jsx` in the current tree.
