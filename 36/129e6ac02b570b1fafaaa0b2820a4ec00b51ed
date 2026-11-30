@@ -1,0 +1,21 @@
+release-manifest.json
+  s_d68cefa2b1907e::t_26dfaef280798c 2
+package.json
+  s_d68cefa2b1907e::t_2dac175f8c4c46 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "36129e6ac02b570b1fafaaa0b2820a4ec00b51ed",
+  "prompts": {},
+  "sessions": {
+    "s_d68cefa2b1907e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f73dfa70-81f3-4ad6-8076-f0d479591f8e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Vit129 <vitosk129@gmail.com>"
+    }
+  }
+}
