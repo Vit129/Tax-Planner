@@ -30,18 +30,15 @@ src/
   easyTaxAdapter.js            app state <-> tax-core / tax-ui; the UI's only door into logic
   config/                      strings, colors, typography, taxRules (brackets, deduction and method constants)
   logic/                       pure calculations
-    taxLogic.js                progressive tax, plan, RMF advice
-    companyLogic.js            per-company monthly salary, bonus, PVD, social security
-    otherIncome.js             40(2)-40(8) other-income summary and validation
-    otherIncomeEntryRules.js   field resets when an other-income entry changes type or kind
-    migrateOtherIncome.js      legacy saved-entry normalization
-    incomeTaxMethods.js        method 1 vs method 2 annual tax comparison
+    taxLogic.js                calculateTaxPlan: thin adapter over the @vit129/thai-tax-core engine (deductions, other income, methods 1/2, settlement), plus RMF advice
+    coreInputs.js              Tax-Planner state -> tax-core inputs (toCoreCompany, toCoreInputs)
+    companyLogic.js            per-company monthly salary, bonus, PVD and withholding estimate
     evalExpression.js          re-exports shared formatting and expression helpers
-  io/                          storage.js (localStorage access), savedPlan.js (restore + raw backup on failure)
-  ui/                          EasyTaxApp, IncomeCategoryTabs, OtherIncomeStep, OtherIncomeSummary, shared/
+  io/                          storage.js (localStorage access), savedPlan.js (restore, raw backup on failure, legacy other-income conversion + backup)
+  ui/                          EasyTaxApp (passes the shared TaxIncomeTabs through renderIncomeStep), OtherIncomeSummary, shared/
 tests/
   *.test.js                    Vitest unit and integration tests
-  fixtures/                    shared scenario data (taxLogic, otherIncome)
+  fixtures/                    shared scenario data (taxLogic, otherIncome, parity: old-engine baseline + extra cases)
   pages/                       Playwright page objects (taxLogic, otherIncome)
   tests-api/                   headless engine scenario specs (Playwright runner)
   tests-web/                   browser end-to-end specs (Playwright runner)
@@ -63,6 +60,8 @@ Test titles carry a `[LAYER-KIND]` tag (`BE|FE` x `BL|UT|IT`, see the Dev + QA p
 `src/main.jsx` imports `src/App.jsx`, applies the theme variables from `src/config/colors.js`, and mounts the React root. `src/App.jsx` owns top-level app state, uses `src/io/storage.js` for persistence, calls logic and adapter functions, and passes state and handlers to `src/ui/EasyTaxApp.jsx`. There is no `src/ui/App.jsx` in the current tree.
 
 ## Shared packages
+
+The shared tax-core is the single engine: tax-planner no longer has its own deduction, other-income or method 1/2 code. Other income is stored in the core `OtherIncomeItem` shape under `otherIncomes` in the saved plan; a plan saved with the older `otherIncome` array is converted once on load (`migrateLegacyOtherIncome`) and the raw array is kept under `TAX_PLANNER_DATA_V2_LEGACY_OTHER_INCOME`.
 
 Vite aliases `@vit129/thai-tax-core` and `@vit129/tax-ui` to the sibling `My-Investment-Port/packages` source directories. The application imports tax calculations from the former and UI primitives and tokens from the latter. See `vite.config.js` for the alias paths.
 
