@@ -4,6 +4,27 @@ Notable changes to Tax-Planner are documented here. This file follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.0] - 2026-11-30
+
+### Changed
+- Read tax-rule constants from taxRules instead of repeating literals ([`6d4b48e`](https://github.com/Vit129/Tax-Planner/commit/6d4b48e3bbd3647f070136093edaa26f3447aecb))
+- Tax-core is the single engine; the shared other-income tab replaces the local editor ([`313042e`](https://github.com/Vit129/Tax-Planner/commit/313042e4eef646541decc6ca5442bbadf30dcfdf))
+
+### Documentation
+- Document the real directory layout and the BE/FE mapping for test tags ([`f9c13c2`](https://github.com/Vit129/Tax-Planner/commit/f9c13c2450749f73d871583bdc094c0924917f28))
+- Describe the shared engine and the saved other-income shape ([`5c13464`](https://github.com/Vit129/Tax-Planner/commit/5c13464922345b46d0bf6771a27eddea2848cf38))
+
+### Fixed
+- Stop other-income type change from crashing the page with a stale final-tax flag ([`e6c0927`](https://github.com/Vit129/Tax-Planner/commit/e6c0927301697994a5c97e1fe41f996caf5e8f64))
+- Keep the saved plan when it cannot be restored instead of overwriting it ([`a2ba086`](https://github.com/Vit129/Tax-Planner/commit/a2ba086801a4c67ccc222bd07ee2e43234f7e692))
+- Use shared baht formatter and typography token, clamp withholding to gross ([`3f0ce00`](https://github.com/Vit129/Tax-Planner/commit/3f0ce005f6fdc19eafc23a03b2db7151bbf371b1))
+
+## [1.4.6] - 2026-11-22
+
+### Changed
+- Centralize transparent color token ([`2dc1a6c`](https://github.com/Vit129/Tax-Planner/commit/2dc1a6c660f3fc41d8bfe9c7ffc87ce7a0b71b97))
+- Centralize font family tokens ([`4ff1f97`](https://github.com/Vit129/Tax-Planner/commit/4ff1f9700364c3edb55e617679d1221e22dc18e1))
+
 ## [1.4.5] - 2026-11-22
 
 ### Changed
@@ -85,4 +106,3 @@ Notable changes to Tax-Planner are documented here. This file follows
 ### Documentation
 - Add UI mockup and stack/logic/UI decision page ([`e51d93b`](https://github.com/Vit129/Tax-Planner/commit/e51d93b74e803d028e039f23da19da5a4ef8c4fc))
 - Update tax mockup to match latest Tax page design ([`e8df47c`](https://github.com/Vit129/Tax-Planner/commit/e8df47cd24147863600c7b0ddb7cad2dcb0337f9))
-
