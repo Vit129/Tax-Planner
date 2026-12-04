@@ -31,6 +31,21 @@ function runCommand(command, args, cwd = REPO_ROOT) {
   });
 }
 
+export async function stageTrackedChanges(cwd = REPO_ROOT) {
+  const untracked = (await runCommandCapture('git', ['ls-files', '-z', '--others', '--exclude-standard'], cwd))
+    .split('\0')
+    .filter(Boolean);
+  if (untracked.length > 0) {
+    throw new Error(`Untracked files found; commit them yourself or remove/ignore them, then rerun:\n${untracked.join('\n')}`);
+  }
+  const changed = (await runCommandCapture('git', ['ls-files', '-z', '--modified', '--deleted'], cwd))
+    .split('\0')
+    .filter(Boolean);
+  if (changed.length > 0) {
+    await runCommand('git', ['add', '--', ...changed], cwd);
+  }
+}
+
 async function runPatchRelease() {
   const branch = await runCommandCapture('git', ['branch', '--show-current']);
   if (branch !== 'main') {
@@ -317,7 +332,7 @@ async function main() {
         console.log('❌ Commit cancelled: message required');
         return;
       }
-      await runCommand('git', ['add', '.']);
+      await stageTrackedChanges();
       await runCommand('git', ['commit', '-m', msg]);
       await runCommand('git', ['push', 'origin', 'main']);
       console.log('\n✅ Pushed to main!\n');
@@ -333,7 +348,7 @@ async function main() {
       const finalMsg = msg || `chore: release v${currentVersion} update`;
       const dirty = await runCommandCapture('git', ['status', '--porcelain']);
       if (dirty) {
-        await runCommand('git', ['add', '.']);
+        await stageTrackedChanges();
         await runCommand('git', ['commit', '-m', finalMsg]);
       } else {
         console.log('ℹ️ Working tree clean; continuing with the current main commit.');
@@ -352,4 +367,6 @@ async function main() {
   }
 }
 
-main();
+if (path.resolve(process.argv[1] || '') === __filename) {
+  main();
+}
