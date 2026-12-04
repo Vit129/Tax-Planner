@@ -1,0 +1,19 @@
+scripts/start.js
+  s_8eeb1008882a71::t_c3d9646756fafa 34-48,335,351,370-372
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "bec127a7fb6a7de19b599bd1de305d31809b8ed6",
+  "prompts": {},
+  "sessions": {
+    "s_8eeb1008882a71": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_8eeb1008882a71",
+        "model": "unknown"
+      },
+      "human_author": "Vit129 <vitosk129@gmail.com>"
+    }
+  }
+}
