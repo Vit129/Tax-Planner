@@ -1,0 +1,19 @@
+README.md
+  s_1fb7dad6f9dd3c::t_7ae946d1a33a01 29-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "27da5a4fc87d8fef0edfdca602a5a9986e308edc",
+  "prompts": {},
+  "sessions": {
+    "s_1fb7dad6f9dd3c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "791fe1b3-a56d-478b-8b20-8e7ec5e2f3aa",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Vit129 <vitosk129@gmail.com>"
+    }
+  }
+}
