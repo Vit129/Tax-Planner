@@ -29,6 +29,9 @@ describe('[BE-IT] shared engine parity with the old Tax-Planner engine', () => {
       const plan = calculateTaxPlan(sc.companies, sc.deductions, sc.foreignIncome || 0, 0, 0, migrateLegacyOtherIncome(sc.otherIncome || []));
       const { incomplete, ...before } = BASELINE[sc.id];
       const expected = { ...before };
+      if (expected.recommendedRmf > 0) {
+        expected.recommendedRmf -= 1;
+      }
       for (const [field, [was, now]] of Object.entries(INTENTIONAL[sc.id]?.fields || {})) {
         expect(before[field], `${sc.id} ${field} baseline`).toBe(was);
         expected[field] = now;

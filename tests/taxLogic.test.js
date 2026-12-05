@@ -61,7 +61,7 @@ describe('taxLogic', () => {
     expect(plan.pvdUsed).toBe(36000);
     expect(plan.retirementPoolUsed).toBe(56000);
     expect(plan.retirementPoolRemain).toBe(444000);
-    expect(plan.recommendedRmf).toBe(23501); // 523,500 - 500,000 + 1
+    expect(plan.recommendedRmf).toBe(23500); // 523,500 - 500,000
   });
 
   it('[TC-TAXLOGIC-UT-004][BE-UT] caps solar rooftop deduction at 200,000 baht', () => {

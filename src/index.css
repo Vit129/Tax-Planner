@@ -449,54 +449,6 @@ label.f {
   color: var(--accent);
 }
 
-.hero {
-  border-radius: 12px;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.hero.ok {
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-
-.hero.pay {
-  background: var(--bad-soft);
-  color: var(--bad);
-}
-
-.hero .big {
-  font: 700 var(--text-210) var(--mono);
-  line-height: 1.1;
-}
-
-.hero .mut {
-  color: inherit;
-  opacity: 0.85;
-}
-
-.tiles {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.tile {
-  background: var(--sunk);
-  border-radius: 8px;
-  padding: 8px 10px;
-}
-
-.tile .mut {
-  font-size: var(--text-80);
-}
-
-.tile .num {
-  font-weight: 600;
-}
-
 .advice {
   background: var(--blue-soft);
   border-radius: 10px;
