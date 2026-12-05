@@ -1,0 +1,20 @@
+src/ui/EasyTaxApp.jsx
+  s_1fb7dad6f9dd3c::t_176e212b89d0f8 6
+  s_1fb7dad6f9dd3c::t_fdc22e2018ced3 56-65,71,74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "81f3422f68ef19341181ce02ae79d85e1aaede8f",
+  "prompts": {},
+  "sessions": {
+    "s_1fb7dad6f9dd3c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "791fe1b3-a56d-478b-8b20-8e7ec5e2f3aa",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Vit129 <vitosk129@gmail.com>"
+    }
+  }
+}
