@@ -114,4 +114,3 @@ Notable changes to Tax-Planner are documented here. This file follows
 ### Documentation
 - Add UI mockup and stack/logic/UI decision page ([`e51d93b`](https://github.com/Vit129/Tax-Planner/commit/e51d93b74e803d028e039f23da19da5a4ef8c4fc))
 - Update tax mockup to match latest Tax page design ([`e8df47c`](https://github.com/Vit129/Tax-Planner/commit/e8df47cd24147863600c7b0ddb7cad2dcb0337f9))
-
