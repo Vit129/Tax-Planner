@@ -3,6 +3,7 @@ import {
   TaxEasyApp,
   TaxIncomeTabs,
   buildSimulatorModel,
+  buildSimulatorTargets,
   isSampleBannerVisible,
 } from '@vit129/tax-ui';
 import STRINGS from '../config/strings';
@@ -52,14 +53,25 @@ export default function EasyTaxApp({
     [companies, deductions, foreignIncome, otherIncome]
   );
 
+  // Targets depend only on what was entered, so they are not recomputed while the slider moves.
+  const simTargets = useMemo(
+    () =>
+      buildSimulatorTargets({
+        base: easyPlan,
+        recalculate: createEasySimulatorRecalculate(companies, deductions, foreignIncome, otherIncome),
+      }),
+    [companies, deductions, foreignIncome, otherIncome, easyPlan]
+  );
+
   const simModel = useMemo(() => {
     const recalculate = createEasySimulatorRecalculate(companies, deductions, foreignIncome, otherIncome);
     return buildSimulatorModel({
       base: easyPlan,
       simExtra,
+      targets: simTargets,
       recalculate,
     });
-  }, [companies, deductions, foreignIncome, otherIncome, easyPlan, simExtra]);
+  }, [companies, deductions, foreignIncome, otherIncome, easyPlan, simExtra, simTargets]);
 
   const labels = useMemo(
     () => ({
