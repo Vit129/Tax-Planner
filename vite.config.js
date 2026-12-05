@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -20,9 +21,10 @@ const sharedPackagesRoot = findSharedPackagesRoot(__dirname);
 
 export default defineConfig({
   base: './',
-  plugins: [react()],
+  plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
+      '@': path.resolve(__dirname, 'src'),
       '@vit129/thai-tax-core': path.resolve(sharedPackagesRoot, 'tax-core/src/index.ts'),
       '@vit129/tax-ui': path.resolve(sharedPackagesRoot, 'tax-ui/src/index.js'),
     },

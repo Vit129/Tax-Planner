@@ -7,8 +7,6 @@ import {
 } from '@vit129/tax-ui';
 import STRINGS from '../config/strings';
 import OtherIncomeSummary from './OtherIncomeSummary';
-import COLORS from '../config/colors';
-import TYPOGRAPHY from '../config/typography';
 import {
   toEasyInputs,
   toEasyPlan,
@@ -80,45 +78,23 @@ export default function EasyTaxApp({
 
 
   return (
-    <div className="easy-tax-shell" data-theme={theme}>
-      <div
-        style={{
-          width: '100%',
-          maxWidth: '860px',
-          margin: '0 auto',
-          padding: '8px 16px 0',
-          display: 'flex',
-          justifyContent: 'flex-end',
-          alignItems: 'center',
-          gap: '8px',
-          flexWrap: 'wrap',
-        }}
-      >
+    <div className="easy-tax-shell min-h-screen bg-background text-foreground" data-theme={theme}>
+      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-end gap-2 px-4 pt-3">
         {!sampleBannerShown && (
           <button
             type="button"
-            className="btn"
+            className="btn min-h-9 rounded-lg border border-border bg-card px-3 py-1 text-xs font-semibold text-foreground transition-colors hover:bg-secondary cursor-pointer"
             onClick={onResetSample}
             data-testid="btn-load-sample"
-            style={{
-              minHeight: '36px',
-              padding: '4px 12px',
-              fontSize: TYPOGRAPHY.SIZE_SMALL,
-            }}
           >
             {STRINGS.BTN_LOAD_SAMPLE}
           </button>
         )}
         <button
           type="button"
-          className="btn"
+          className="btn min-h-9 rounded-lg border border-border bg-card px-3 py-1 text-xs font-semibold text-foreground transition-colors hover:bg-secondary cursor-pointer"
           onClick={onToggleTheme}
           data-testid="btn-toggle-theme"
-          style={{
-            minHeight: '36px',
-            padding: '4px 12px',
-            fontSize: TYPOGRAPHY.SIZE_SMALL,
-          }}
         >
           {STRINGS.BTN_TOGGLE_THEME(isDark)}
         </button>
@@ -153,26 +129,11 @@ export default function EasyTaxApp({
         onOpenAi={onOpenAi}
       />
 
-      <div
-        style={{
-          width: '100%',
-          maxWidth: '860px',
-          margin: '0 auto',
-          padding: '0 16px 160px',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '16px',
-        }}
-      >
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 pb-40">
         <div
-          className="warn"
+          className="warn rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-xs text-destructive"
           role="note"
           data-testid="disclaimer-banner"
-          style={{
-            background: COLORS.BAD_SOFT,
-            color: COLORS.BAD,
-            fontSize: TYPOGRAPHY.SIZE_BADGE_MD,
-          }}
         >
           <b>{STRINGS.DISCLAIMER_BOLD}</b> {STRINGS.DISCLAIMER_TEXT}
         </div>
