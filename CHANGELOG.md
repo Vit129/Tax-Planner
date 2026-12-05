@@ -4,6 +4,14 @@ Notable changes to Tax-Planner are documented here. This file follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.5] - 2026-12-05
+
+### Documentation
+- Link the live site at the bottom of the README ([`27da5a4`](https://github.com/Vit129/Tax-Planner/commit/27da5a4fc87d8fef0edfdca602a5a9986e308edc))
+
+### Fixed
+- Drop legacy hero/tile CSS and off-by-one so Tax-Planner matches MIP ([`716a073`](https://github.com/Vit129/Tax-Planner/commit/716a07307cd615bc72570d9f5ce5d306ba79fa22))
+
 ## [2.0.4] - 2026-12-05
 
 ### Added
