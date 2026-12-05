@@ -4,6 +4,11 @@ Notable changes to Tax-Planner are documented here. This file follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.4] - 2026-12-05
+
+### Added
+- Show simulator buy targets from shared tax-ui ([`81f3422`](https://github.com/Vit129/Tax-Planner/commit/81f3422f68ef19341181ce02ae79d85e1aaede8f))
+
 ## [2.0.0] - 2026-12-05
 
 ### Added
