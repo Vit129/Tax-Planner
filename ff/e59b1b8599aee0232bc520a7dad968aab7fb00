@@ -1,0 +1,18 @@
+src/logic/taxLogic.js
+  h_d82339d8725694 75
+tests/taxEngineParity.test.js
+  h_d82339d8725694 32-34
+tests/taxLogic.test.js
+  h_d82339d8725694 64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ffe59b1b8599aee0232bc520a7dad968aab7fb00",
+  "prompts": {},
+  "humans": {
+    "h_d82339d8725694": {
+      "author": "Vit129 <vitosk129@gmail.com>"
+    }
+  }
+}
