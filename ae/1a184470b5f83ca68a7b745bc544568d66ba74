@@ -1,0 +1,18 @@
+CHANGELOG.md
+  h_d82339d8725694 7-14,116-117
+package-lock.json
+  h_d82339d8725694 3,9
+package.json
+  h_d82339d8725694 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ae1a184470b5f83ca68a7b745bc544568d66ba74",
+  "prompts": {},
+  "humans": {
+    "h_d82339d8725694": {
+      "author": "Vit129 <vitosk129@gmail.com>"
+    }
+  }
+}
