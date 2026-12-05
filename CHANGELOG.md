@@ -4,6 +4,14 @@ Notable changes to Tax-Planner are documented here. This file follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] - 2026-12-05
+
+### Added
+- Migrate Tax-Planner to shadcn/ui Hybrid Fintech x Terminal ([`679e32f`](https://github.com/Vit129/Tax-Planner/commit/679e32f12a3963cc8df2c147dc1b3877a5ab1b49))
+
+### Fixed
+- Stop commit scripts sweeping stray untracked files into commits ([`bec127a`](https://github.com/Vit129/Tax-Planner/commit/bec127a7fb6a7de19b599bd1de305d31809b8ed6))
+
 ## [1.5.0] - 2026-11-30
 
 ### Changed
@@ -106,3 +114,4 @@ Notable changes to Tax-Planner are documented here. This file follows
 ### Documentation
 - Add UI mockup and stack/logic/UI decision page ([`e51d93b`](https://github.com/Vit129/Tax-Planner/commit/e51d93b74e803d028e039f23da19da5a4ef8c4fc))
 - Update tax mockup to match latest Tax page design ([`e8df47c`](https://github.com/Vit129/Tax-Planner/commit/e8df47cd24147863600c7b0ddb7cad2dcb0337f9))
+
