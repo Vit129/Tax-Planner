@@ -24,11 +24,3 @@ export const CSS_FONT_SIZES = {
   '--text-210': '2.1rem',
   '--text-160': '1.6rem',
 };
-
-Object.entries(CSS_FONT_FAMILIES).forEach(([name, value]) => {
-  globalThis.document?.documentElement.style.setProperty(name, value);
-});
-
-Object.entries(CSS_FONT_SIZES).forEach(([name, value]) => {
-  globalThis.document?.documentElement.style.setProperty(name, value);
-});

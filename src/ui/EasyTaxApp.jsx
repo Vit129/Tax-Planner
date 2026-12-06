@@ -95,7 +95,7 @@ export default function EasyTaxApp({
         {!sampleBannerShown && (
           <button
             type="button"
-            className="btn min-h-9 rounded-lg border border-border bg-card px-3 py-1 text-xs font-semibold text-foreground transition-colors hover:bg-secondary cursor-pointer"
+            className="min-h-9 rounded-lg border border-border bg-card px-3 py-1 text-xs font-semibold text-foreground transition-colors hover:bg-secondary cursor-pointer"
             onClick={onResetSample}
             data-testid="btn-load-sample"
           >
@@ -104,7 +104,7 @@ export default function EasyTaxApp({
         )}
         <button
           type="button"
-          className="btn min-h-9 rounded-lg border border-border bg-card px-3 py-1 text-xs font-semibold text-foreground transition-colors hover:bg-secondary cursor-pointer"
+          className="min-h-9 rounded-lg border border-border bg-card px-3 py-1 text-xs font-semibold text-foreground transition-colors hover:bg-secondary cursor-pointer"
           onClick={onToggleTheme}
           data-testid="btn-toggle-theme"
         >
@@ -143,7 +143,7 @@ export default function EasyTaxApp({
 
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 pb-40">
         <div
-          className="warn rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-xs text-destructive"
+          className="rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-xs text-destructive"
           role="note"
           data-testid="disclaimer-banner"
         >
