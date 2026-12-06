@@ -1,0 +1,16 @@
+src/index.css
+  h_d82339d8725694 128-133,137-140
+src/ui/EasyTaxApp.jsx
+  h_d82339d8725694 98,107,146
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "5c108d9084244437b415af45c9c3d7e5e6895d91",
+  "prompts": {},
+  "humans": {
+    "h_d82339d8725694": {
+      "author": "Vit129 <vitosk129@gmail.com>"
+    }
+  }
+}
