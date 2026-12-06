@@ -4,6 +4,11 @@ Notable changes to Tax-Planner are documented here. This file follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.6] - 2026-12-06
+
+### Fixed
+- Remove legacy v1 CSS rules and typography inline style overrides ([#24](https://github.com/Vit129/Tax-Planner/pull/24)) ([`5798a05`](https://github.com/Vit129/Tax-Planner/commit/5798a057fa045353771c3f748836455e99c4a45f))
+
 ## [2.0.5] - 2026-12-05
 
 ### Documentation
