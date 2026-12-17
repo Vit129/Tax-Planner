@@ -1,0 +1,20 @@
+ARCHITECTURE.md
+  h_d82339d8725694 14,21-22,30,32,40,62
+DESIGN.md
+  h_d82339d8725694 1,5-8,14-16,18-34,38,40-55,59,65,68-70,88
+PRODUCT.md
+  h_d82339d8725694 70,95
+README.md
+  h_d82339d8725694 24-25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2b98bdd3d195a231b3c285f2fd0656abe8a2fc83",
+  "prompts": {},
+  "humans": {
+    "h_d82339d8725694": {
+      "author": "Vit129 <vitosk129@gmail.com>"
+    }
+  }
+}
