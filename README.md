@@ -21,7 +21,8 @@ npm run build
 - `src/logic/` — tax calculations and data transformations.
 - `src/config/` — tax rules, user-facing strings, colors, and typography.
 - `src/io/` — browser storage access.
-- `src/ui/` — React interface components.
+- `src/lib/` — UI class-name helper (`cn`).
+- `src/ui/` — React interface components (styled via Tailwind v4 + shadcn/ui in `src/index.css` and `@vit129/tax-ui`).
 - `src/App.jsx` — application composition and state wiring.
 - `tests/` — unit tests and browser scenario tests.
 
