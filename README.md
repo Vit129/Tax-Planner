@@ -16,17 +16,12 @@ npm test
 npm run build
 ```
 
-## Folders
+## Docs
 
-- `src/logic/` — tax calculations and data transformations.
-- `src/config/` — tax rules, user-facing strings, colors, and typography.
-- `src/io/` — browser storage access.
-- `src/lib/` — UI class-name helper (`cn`).
-- `src/ui/` — React interface components (styled via Tailwind v4 + shadcn/ui in `src/index.css` and `@vit129/tax-ui`).
-- `src/App.jsx` — application composition and state wiring.
-- `tests/` — unit tests and browser scenario tests.
-
-See [ARCHITECTURE.md](ARCHITECTURE.md) for layer boundaries and dependency rules.
+- [PRODUCT.md](PRODUCT.md) — product scope, 2569 tax rules, and business terms
+- [DESIGN.md](DESIGN.md) — Hybrid Fintech x Terminal tokens, typography, and grid layout
+- [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md) — folder tree, role-to-path map, and test commands
+- [ARCHITECTURE.md](ARCHITECTURE.md) — layer boundaries, shared packages, domain language, and testing invariants
 
 ## Live
 

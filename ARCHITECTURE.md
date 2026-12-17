@@ -1,5 +1,7 @@
 # Tax-Planner Architecture
 
+> Linked docs: [README.md](README.md) | [PRODUCT.md](PRODUCT.md) | [DESIGN.md](DESIGN.md) | [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md)
+
 ## Layers and dependency rules
 
 The application uses six layers. Dependencies point inward toward configuration and calculation, then outward through the composition step to the UI and browser integrations.
@@ -22,40 +24,7 @@ The application uses six layers. Dependencies point inward toward configuration 
 - Literal font-size and font-family values belong in `src/index.css` (`@theme inline` / Tailwind utilities) and `src/config/typography.js`.
 - Check changes by reviewing them against this layer table. To find direct browser-storage access, run `rg -n 'localStorage' src`; access should remain in `src/io/`.
 
-## Directory layout
-
-```
-src/
-  main.jsx, App.jsx            composition: state, persistence, handlers
-  index.css                    Tailwind CSS v4, @theme inline, Hybrid Fintech x Terminal light/dark CSS variables
-  easyTaxAdapter.js            app state <-> tax-core / tax-ui; the UI's only door into logic
-  lib/utils.js                 cn() class-name helper (clsx + tailwind-merge)
-  config/                      strings, colors, typography, taxRules (brackets, deduction and method constants)
-  logic/                       pure calculations
-    taxLogic.js                calculateTaxPlan: thin adapter over the @vit129/thai-tax-core engine (deductions, other income, methods 1/2, settlement), plus RMF advice
-    coreInputs.js              Tax-Planner state -> tax-core inputs (toCoreCompany, toCoreInputs)
-    companyLogic.js            per-company monthly salary, bonus, PVD and withholding estimate
-    evalExpression.js          re-exports shared formatting and expression helpers
-  io/                          storage.js (localStorage access), savedPlan.js (restore, raw backup on failure, legacy other-income conversion + backup)
-  ui/                          EasyTaxApp (passes TaxIncomeTabs and simulator buy targets from @vit129/tax-ui), OtherIncomeSummary, shared/
-tests/
-  *.test.js                    Vitest unit and integration tests
-  fixtures/                    shared scenario data (taxLogic, otherIncome, parity: old-engine baseline + extra cases)
-  pages/                       Playwright page objects (taxLogic, otherIncome)
-  tests-api/                   headless engine scenario specs (Playwright runner)
-  tests-web/                   browser end-to-end specs (Playwright runner)
-```
-
-## BE vs FE mapping
-
-Test titles carry a `[LAYER-KIND]` tag (`BE|FE` x `BL|UT|IT`, see the Dev + QA pattern).
-
-| Tag layer | Folders | Covered by |
-|---|---|---|
-| BE | `src/logic/`, `src/config/`, `src/io/` | Vitest `tests/*.test.js`, `tests/tests-api/` |
-| FE | `src/ui/`, `src/App.jsx` (composition) | `tests/tests-web/` through the page objects in `tests/pages/` |
-
-`src/easyTaxAdapter.js` is BE code (pure mapping) that the FE calls; test it as `[BE-IT]`.
+Folder tree, role-to-path mapping, and structure deviations live in [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md).
 
 ## Application wiring
 
@@ -67,6 +36,22 @@ The shared tax-core is the single engine: tax-planner no longer has its own dedu
 
 Vite aliases `@vit129/thai-tax-core` and `@vit129/tax-ui` to the sibling `My-Investment-Port/packages` source directories. The application imports tax calculations from the former and UI primitives and tokens from the latter. See `vite.config.js` for the alias paths.
 
-## Verification
+## Domain Language
 
-Run `npm test` for the Vitest unit tests and `npm run build` for the production bundle. Review code changes against the layer table above.
+- **SSO Ceiling (2569):** Statutory Social Security (ม.33) wage cap of `฿17,500/month` (`5% = ฿875/month`, `฿10,500/year` deduction cap) (_Avoid_: legacy `฿750` cap, flat SSO).
+- **Retirement Pool (`฿500,000` Cap):** Combined annual tax-deductible ceiling across PVD/GPF/NSF, RMF, and Pension Insurance (_Avoid_: mutual fund limit, savings cap).
+- **Pension Overflow:** Tax rule where Pension Insurance fills unused General Life & Health Insurance room (up to `฿100,000`) before counting against the `15%` / `฿200,000` pension cap and `฿500,000` retirement pool (_Avoid_: double deduction, surplus insurance).
+- **Thai ESG Pool (`฿300,000` Cap):** Separate deduction bucket (`30%` of assessable income up to `฿300,000`) stacking on top of the `฿500,000` Retirement Pool (_Avoid_: retirement fund, RMF sub-limit).
+- **Simulator Buy Target:** Precomputed investment targets (`Drop 1 Bracket`, `Full RMF`, `Full Thai ESG`) produced by `buildSimulatorTargets` from the current tax plan so slider dragging stays instant (_Avoid_: live recommendation, portfolio rebalance).
+
+## Testing & Invariants
+
+Test titles carry `[LAYER-KIND]` tags (`BE|FE` × `BL|UT|IT`), mapping BE (`src/logic/`, `src/config/`, `src/io/`, `src/easyTaxAdapter.js`) to Vitest (`tests/*.test.js`, `tests/tests-api/`) and FE (`src/ui/`, `src/App.jsx`) to Playwright (`tests/tests-web/` via `tests/pages/`).
+
+- **Calculation & parity invariants (`npm test`):** Deductions, method 1/2 tax calculations, Pension Overflow, and 2569 SSO `฿10,500/yr` cap match `@vit129/thai-tax-core` baseline fixtures.
+- **Persistence & migration safety:** Only `src/io/` touches `localStorage`; legacy `otherIncome` arrays migrate once (`migrateLegacyOtherIncome`) while preserving raw backups under `TAX_PLANNER_DATA_V2_LEGACY_OTHER_INCOME`.
+- **Build check:** `npm run build` verifies the Vite production bundle.
+
+## Decisions & ADRs
+
+No separate ADR files recorded; sharing `@vit129/thai-tax-core` + `@vit129/tax-ui` and the Tailwind v4 + shadcn/ui v2 migration are documented above.

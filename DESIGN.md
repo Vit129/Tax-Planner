@@ -1,5 +1,7 @@
 # 🎨 Design System: Tax-Planner (Hybrid Fintech x Terminal)
 
+> Linked docs: [README.md](README.md) | [PRODUCT.md](PRODUCT.md) | [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md) | [ARCHITECTURE.md](ARCHITECTURE.md)
+
 ## 1. Design Philosophy
 
 Tax-Planner's v2 design system is built on **shadcn/ui + Tailwind CSS v4** with a **Hybrid Fintech x Terminal** aesthetic:
@@ -100,3 +102,4 @@ Configured in `src/index.css` (`@theme inline`) and driven by Tailwind utility c
 - **Focus Indicators:** High-contrast `2px` focus rings with keyboard accessibility (`Tab`, `Space`, `Enter`).
 - **Interactive Feedback:** Ripple and state transitions restricted to `0.15s ease` to maintain immediate tactile responsiveness.
 - **Contrast Ratios:** All text elements meet WCAG 2.1 AA standards (minimum 4.5:1 for normal text, 3:1 for large text).
+- **Live UI / Prototype:** Served locally via `npm run dev` or live at `https://vit129.github.io/Tax-Planner/`.

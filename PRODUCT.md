@@ -1,5 +1,7 @@
 # 📦 Product Specification: Tax-Planner (2569 / 2026)
 
+> Linked docs: [README.md](README.md) | [DESIGN.md](DESIGN.md) | [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md) | [ARCHITECTURE.md](ARCHITECTURE.md)
+
 ## 1. Product Vision & Mission
 
 **Tax-Planner** is an ultra-fast, privacy-first, zero-friction Thai Personal Income Tax (ภ.ง.ด. 90/91) calculator and investment deduction planner for tax year 2569 (2026).
@@ -78,6 +80,12 @@
 - **Multi-Platform Support:** Ready-to-copy prompts with 1-click deep links for ChatGPT, Claude, and Gemini.
 - **Portfolio Context Integration:** Injects current tax bracket, targeted budget, remaining DCA timeline, AMC preferences (SCB, KAsset, BBLAM, etc.), and investment theme focus.
 - **Disclaimer Banner:** Explicit reminders that AI recommendations require personal fact-checking against official fund fact sheets.
+
+## 5. Business & Product Terms
+
+- **Employment Period:** Start and end months (`Jan`–`Dec`) configured per company tab (up to 5 employers) to model single-job, mid-year job changes, or multi-employer income.
+- **Salary Step:** Mid-year base salary adjustment starting from an effective month and carrying forward across subsequent months unless overridden in the monthly grid.
+- **Bracket-Drop Strategy:** Buying the exact RMF or Thai ESG amount needed to reduce net taxable income below the current progressive tax bracket threshold (e.g., `20%` → `15%`).
 
 ---
 
