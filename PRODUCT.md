@@ -67,6 +67,7 @@
 
 ### Feature 4: What-If Simulator
 - **Unified Amount Control:** Dual input mode via numeric input box and interactive range slider.
+- **Simulator Buy Targets:** Computes target buy amounts from the entered plan via `buildSimulatorTargets` (`@vit129/tax-ui`) without recomputing while dragging the slider.
 - **Strategy Presets:**
   - `Drop 1 Bracket`: Sets investment to exact room required to decrease marginal tax rate.
   - `Full RMF`: Maxes out the remaining RMF allowance.
@@ -91,4 +92,4 @@
 1. **Calculation Accuracy:** 100% parity with Thai Revenue Department (ภ.ง.ด. 90/91) progressive tax tables and sub-caps.
 2. **Performance:** Sub-100ms calculation re-render on complex multi-company input changes.
 3. **Build Size:** Compressed production bundle under 100kB gzip.
-4. **Architecture:** Keep user-facing text in `src/config/strings.js`, color literals in `src/config/colors.js`, and literal font sizes and families in `src/config/typography.js`; review changes against the layer rules in `ARCHITECTURE.md`.
+4. **Architecture:** Keep user-facing text in `src/config/strings.js`, theme tokens in `src/index.css` / `src/config/`, and shared UI primitives in `@vit129/tax-ui`; review changes against the layer rules in `ARCHITECTURE.md`.

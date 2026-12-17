@@ -1,85 +1,73 @@
-# 🎨 Design System: Tax-Planner (Warm Cream & Dark)
+# 🎨 Design System: Tax-Planner (Hybrid Fintech x Terminal)
 
 ## 1. Design Philosophy
 
-Tax-Planner's design system is built upon **clarity, warmth, and cognitive calm**:
-- **Warm Cream default palette:** Avoids the clinical harshness of pure `#FFFFFF` white screens by using warm ivory (`#FBF8F1`) and soft stone backgrounds, reducing eye fatigue during intensive financial calculations.
-- **Scannable Information Hierarchy:** Large numerical values in monospace fonts, paired with clear status badges and color-coded progress bars.
-- **Zero Raw Literals Contract:** All visual tokens must resolve through semantic CSS variables and `@vit129/tax-ui` design tokens. No hardcoded `#hex` values or arbitrary font sizes exist in UI components.
+Tax-Planner's v2 design system is built on **shadcn/ui + Tailwind CSS v4** with a **Hybrid Fintech x Terminal** aesthetic:
+- **Mint-tinted Daylight & Deep Terminal Dark:** Light mode pairs cool mint-stone surfaces (`#F3F7F5` / `#FCFDFD`) with emerald primary actions (`#047857`); dark mode switches to a deep slate-black terminal canvas (`#080B11` / `#0F1520`) with luminous emerald (`#14D48E`) accents.
+- **Scannable Information Hierarchy:** Tabular monospace figures (`.font-mono-data` with `IBM Plex Mono` and `tabular-nums`), paired with clear status badges and color-coded progress bars.
+- **Semantic Token Contract:** Visual tokens resolve through `src/index.css` (`@theme inline`, `:root[data-theme="light"]`, `:root[data-theme="dark"]`) and shared `@vit129/tax-ui` components. No legacy v1 CSS or component-level inline `fontSize` typography overrides are used.
 
 ---
 
 ## 2. Color Tokens
 
-### Theme Light (Bright Cream — Default)
+Defined in `src/index.css`:
+
+### Theme Light (`:root`, `:root[data-theme="light"]` — Default)
 ```css
-:root {
-  --bg: #FBF8F1;          /* Canvas background */
-  --surface: #FFFFFF;     /* Elevated cards and containers */
-  --sunk: #F6F1E8;        /* Recessed wells, inputs, code blocks */
-  --fg: #2B2520;          /* High contrast primary text */
-  --mut: #635B52;         /* Secondary muted text */
-  --line: #E5DDD0;        /* Subtle divider borders */
-  --accent: #146C36;      /* Emerald primary actions & tax refunds */
-  --accent-soft: #E6F3EB; /* Soft green badge & pill background */
-  --gold: #8C5300;        /* Warm gold warnings & tax bracket highlights */
-  --gold-soft: #FBF0DC;   /* Soft gold chip background */
-  --bad: #A8221B;         /* Danger / Tax payable / Deficit indicators */
-  --bad-soft: #FCEBE9;    /* Danger badge background */
-  --blue: #1A568C;        /* Information links, presets, and AI buttons */
-  --blue-soft: #E9F1F7;   /* Blue chip background */
+:root,
+:root[data-theme="light"] {
+  --radius: 0.75rem;
+  --background: #F3F7F5;      /* Canvas background */
+  --foreground: #0F1D18;      /* High-contrast primary text */
+  --card: #FCFDFD;            /* Elevated cards and containers */
+  --popover: #FCFDFD;
+  --primary: #047857;         /* Emerald primary actions & tax refunds */
+  --primary-foreground: #FFFFFF;
+  --secondary: #EDF3F0;       /* Recessed wells, inputs */
+  --muted: #DCE6E0;
+  --muted-foreground: #52665E;/* Secondary muted text */
+  --destructive: #E11D48;     /* Danger / Tax payable / Deficit indicators */
+  --sh-border: #D2DFD8;       /* Subtle divider borders */
+  --input: #D2DFD8;
+  --ring: #00A86B;            /* Focus ring */
+  --gold: #B45309;            /* Warm amber warnings & bracket highlights */
 }
 ```
 
-### Theme Dark (Accessible Dark Mode)
+### Theme Dark (`:root[data-theme="dark"]`)
 ```css
-[data-theme="dark"] {
-  --bg: #1A1714;
-  --surface: #24201C;
-  --sunk: #2D2823;
-  --fg: #EFE8DE;
-  --mut: #AFA597;
-  --line: #3D3630;
-  --accent: #6CC58E;
-  --accent-soft: #1F3A29;
-  --gold: #E3B260;
-  --gold-soft: #3A2F1C;
-  --bad: #F08A80;
-  --bad-soft: #3F2320;
-  --blue: #86B6E6;
-  --blue-soft: #1E2E40;
+:root[data-theme="dark"] {
+  --radius: 0.75rem;
+  --background: #080B11;
+  --foreground: #EEF3F8;
+  --card: #0F1520;
+  --popover: #0F1520;
+  --primary: #14D48E;
+  --primary-foreground: #041E15;
+  --secondary: #141C2A;
+  --muted: #1A2436;
+  --muted-foreground: #8B9BB2;
+  --destructive: #E11D48;
+  --sh-border: #1E2B3E;
+  --input: #1E2B3E;
+  --ring: #14D48E;
+  --gold: #FBBF24;
 }
 ```
 
-### Brand Accents (External AI Providers)
-- **ChatGPT:** `#10A37F`
-- **Claude:** `#D97757`
-- **Gemini:** `#3186FF`
-- **AI Copy Success:** `#00BC7D` (with high-contrast `#000000` text)
+Legacy semantic aliases (`--bg`, `--surface`, `--sunk`, `--fg`, `--mut`, `--line`, `--accent`, `--accent-soft`, `--gold-soft`, `--bad`, `--bad-soft`, `--blue`, `--blue-soft`, `--sim-border`) in `src/index.css` map directly to these tokens for shared `@vit129/tax-ui` compatibility.
 
 ---
 
 ## 3. Typography Hierarchy
 
-Defined in `@vit129/tax-ui/tokens.js` and imported via `src/config/typography.js`:
-
-| Token | Size | Weight | Primary Purpose |
-|---|---|---|---|
-| `TYPOGRAPHY.SIZE_HERO` | `2.1rem` | 800 | Hero summary refund/payable values |
-| `TYPOGRAPHY.SIZE_SIM_MONEY` | `1.6rem` | 800 | What-if simulation interactive amount display |
-| `TYPOGRAPHY.SIZE_H1` | `1.5rem` | 700 | Main application page titles |
-| `TYPOGRAPHY.SIZE_POOL_MAIN` | `1.35rem` | 700 | Retirement pool remaining allowance header |
-| `TYPOGRAPHY.SIZE_H2` | `1.1rem` | 700 | Step card headers (Step 1..4) |
-| `TYPOGRAPHY.SIZE_TILE_NUM` | `1.05rem` | 700 | Metric tile numbers (Deductions, Net income) |
-| `TYPOGRAPHY.SIZE_BASE` | `1.00rem` | 400 / 600 | Standard body text, descriptions, buttons |
-| `TYPOGRAPHY.SIZE_LABEL` | `0.90rem` | 500 / 600 | Form input labels, table column headers |
-| `TYPOGRAPHY.SIZE_SMALL` | `0.85rem` | 400 | Sub-details, helper hints, footnotes |
-| `TYPOGRAPHY.SIZE_MICRO` | `0.80rem` | 500 / 700 | Small badge labels, sub-cap markers, status pills |
-| `TYPOGRAPHY.SIZE_BADGE` | `0.75rem` | 700 | Counter badges, notification counts |
+Configured in `src/index.css` (`@theme inline`) and driven by Tailwind utility classes in `@vit129/tax-ui` components (with `.font-mono-data` enforcing `tabular-nums` for aligned currency figures):
 
 ### Font Families
-- **Body & Display:** `var(--body)` (`system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif`)
-- **Numerical & Code:** `var(--mono)` (`ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, monospace`)
+- **Display (`--font-display`):** `'Anuphan', 'Sarabun', system-ui, sans-serif`
+- **Body (`--font-sans` / `--body`):** `'Sarabun', system-ui, sans-serif`
+- **Numerical & Code (`--font-mono` / `--mono`):** `'IBM Plex Mono', ui-monospace, monospace`
 
 ---
 
@@ -97,7 +85,7 @@ Defined in `@vit129/tax-ui/tokens.js` and imported via `src/config/typography.js
   - Card 2: Smart RMF Advice & Monthly DCA Scheduler
   - Card 3: Retirement Pool (฿500k) Sub-Cap Meter
   - Card 4: Per-Company Income & Withholding Table
-  - Card 5: What-If Simulator & Instant Savings ROI
+  - Card 5: What-If Simulator, Buy Targets & Instant Savings ROI
   - Card 6: Ask AI RMF Prompt Generator
   - Card 7: Step-by-Step Waterfall Calculation & Checklist
 
