@@ -1,0 +1,14 @@
+PROJECT_STRUCTURE.md
+  h_d82339d8725694 50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "dfb4e44ab570987c8eccb358ecd79cad1bfb6c73",
+  "prompts": {},
+  "humans": {
+    "h_d82339d8725694": {
+      "author": "Vit129 <vitosk129@gmail.com>"
+    }
+  }
+}
