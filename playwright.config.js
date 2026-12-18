@@ -14,7 +14,7 @@ export default defineConfig({
   use: {
     baseURL: 'http://localhost:5180',
     headless: true,
-    channel: 'chrome',
+    channel: (process.env.PW_CHANNEL ?? 'chrome') || undefined,
   },
   webServer: {
     command: 'npm run dev',
