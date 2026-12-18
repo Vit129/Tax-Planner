@@ -40,3 +40,9 @@ jobs:
         working-directory: Tax-Planner
       - run: npm run release:check
         working-directory: Tax-Planner
+      - run: npx playwright install --with-deps chromium
+        working-directory: Tax-Planner
+      - run: npm run test:scenarios
+        working-directory: Tax-Planner
+        env:
+          PW_CHANNEL: ""
