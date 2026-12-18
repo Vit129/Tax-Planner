@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,11 +38,13 @@ jobs:
           cache-dependency-path: Tax-Planner/package-lock.json
       - run: npm ci
         working-directory: Tax-Planner
+      - name: Link shared package peerDependencies for Node ESM Playwright tests
+        run: ln -sfn ../Tax-Planner/node_modules My-Investment-Port/node_modules
       - run: npm run release:check
         working-directory: Tax-Planner
       - run: npx playwright install --with-deps chromium
         working-directory: Tax-Planner
-      - run: npm run test:scenarios
+      - run: npx playwright test tests/tests-api/
         working-directory: Tax-Planner
         env:
           PW_CHANNEL: ""
