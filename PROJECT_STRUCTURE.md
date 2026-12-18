@@ -47,4 +47,5 @@ Tax-Planner/
 
 - **Dev server:** `npm run dev`
 - **Unit & integration tests:** `npm test` (Vitest)
+- **Playwright E2E scenarios:** `npm run test:scenarios` (`PW_CHANNEL=""` uses bundled Chromium in CI)
 - **Production build:** `npm run build`
