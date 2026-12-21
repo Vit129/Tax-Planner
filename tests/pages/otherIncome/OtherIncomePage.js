@@ -2,6 +2,8 @@ import { expect } from '@playwright/test';
 import { TaxPlannerPage } from '../taxLogic/TaxPlannerPage.js';
 import STRINGS from '../../../src/config/strings.js';
 
+const baht = (value) => Number(value).toLocaleString('en-US');
+
 export class OtherIncomePage extends TaxPlannerPage {
   constructor(page) {
     super(page);
@@ -23,10 +25,11 @@ export class OtherIncomePage extends TaxPlannerPage {
 
   async fillWithholding(index, value) {
     await this.page.getByTestId(`txt_otherIncomeWithholding-${index}_taxPage`).fill(String(value));
+    await this.page.getByTestId(`txt_otherIncomeWithholding-${index}_taxPage`).blur();
   }
 
   async expectWithholding(index, value) {
-    await expect(this.page.getByTestId(`txt_otherIncomeWithholding-${index}_taxPage`)).toHaveValue(String(value));
+    await expect(this.page.getByTestId(`txt_otherIncomeWithholding-${index}_taxPage`)).toHaveValue(baht(value));
   }
 
   async changeEntryType(index, type) {
@@ -43,8 +46,8 @@ export class OtherIncomePage extends TaxPlannerPage {
   async expectPersistedEntry({ income, withholding }) {
     await this.goToStep(1);
     await this.otherTab.click();
-    await expect(this.gross).toHaveValue(String(income));
-    await expect(this.withholding).toHaveValue(String(withholding));
+    await expect(this.gross).toHaveValue(baht(income));
+    await expect(this.withholding).toHaveValue(baht(withholding));
   }
 
   /** Seeds a plan saved by an older version (other income in the legacy entry shape) and reloads. */

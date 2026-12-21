@@ -15,10 +15,12 @@ Tax-Planner/
     logic/
       taxLogic.js                calculateTaxPlan + RMF advice over @vit129/thai-tax-core
       coreInputs.js              Tax-Planner state -> tax-core inputs (toCoreCompany, toCoreInputs)
-      companyLogic.js            per-company monthly salary, bonus, PVD, withholding estimate
+      companyLogic.js            per-company monthly salary from the saved shape
+      companyBreakdown.js        per-company income, bonus, PVD, withholding from the shared engine
+      planYears.js               one plan per tax year: view, edit, start a new year
       evalExpression.js          re-exports shared formatting and expression helpers
     io/                          storage.js (localStorage access), savedPlan.js (restore + legacy migration)
-    ui/                          EasyTaxApp, OtherIncomeSummary, shared/
+    ui/                          EasyTaxApp, TaxYearSwitch, OtherIncomeSummary, shared/
   tests/
     *.test.js                    Vitest unit and integration tests
     fixtures/                    shared scenario data (taxLogic, otherIncome, parity)

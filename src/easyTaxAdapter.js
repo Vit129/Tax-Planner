@@ -17,9 +17,9 @@ import { buildRetirementPoolView, buildTaxWaterfall } from '@vit129/tax-ui';
 // The shared package owns the monthly-income helpers; re-exported so the app and its tests import one place.
 export {
   getStartSalary,
-  getFirstRaise,
   setStartSalary,
-  setFirstRaise,
+  getChangeRows,
+  planChangeRows,
   setYearlyOtherIncome,
 } from '@vit129/tax-ui';
 
@@ -79,8 +79,12 @@ export function fromCoreCompany(core, previousTpCompany = {}) {
     }
   }
 
-  const bonusFixedMonths = evalNumber(c.bonusFixMonths ?? c.bonusFixedMonths);
-  const bonusVariable = Math.round(evalNumber(c.bonusPerformance) + evalNumber(c.bonusVariable));
+  // The card writes a typed bonus as one yearly amount (`bonus`), which replaces months + variable.
+  const typedBonus = c.bonus != null;
+  const bonusFixedMonths = typedBonus ? 0 : evalNumber(c.bonusFixMonths ?? c.bonusFixedMonths);
+  const bonusVariable = Math.round(
+    typedBonus ? evalNumber(c.bonus) : evalNumber(c.bonusPerformance) + evalNumber(c.bonusVariable)
+  );
   const pvdRateEmp = evalNumber(c.pvdEmpRate ?? c.pvdRateEmp);
   const pvdRateCo = evalNumber(c.pvdCoRate ?? c.pvdRateCo);
 
@@ -115,6 +119,8 @@ export function fromCoreCompany(core, previousTpCompany = {}) {
     salaryAdjustments,
     monthlyOverrides,
     otMonthly,
+    backPay: c.backPay ?? {},
+    pvdRateByMonth: c.pvdRateByMonth ?? {},
   };
 }
 

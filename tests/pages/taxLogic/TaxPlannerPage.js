@@ -60,6 +60,7 @@ export class TaxPlannerPage {
     this.nsfInput = page.locator('#inputNsf');
     this.poolUsedText = this.retirementPoolCard.locator('#poolUsed');
     this.saveAndViewSummaryBtn = page.getByRole('button', { name: /บันทึกและดูสรุป/ }).first();
+    this.summaryInfoTab = page.getByTestId('tax-summary-tab-info');
     this.taxWaterfall = page.getByTestId('tax-waterfall');
 
     // Tour Layer
@@ -341,10 +342,30 @@ export class TaxPlannerPage {
   async openSummaryWaterfall() {
     await this.goToStep(6);
     await this.saveAndViewSummaryBtn.click();
+    await this.summaryInfoTab.click();
     await expect(this.taxWaterfall).toBeVisible();
     await this.taxWaterfall.locator('summary').click();
     return this.taxWaterfall.locator('#waterfall');
   }
+
+  backPayCheckbox(idx = 0, row = 0) { return this.page.getByTestId(`chk-backpay-${idx}-${row}`); }
+  addSalaryChangeBtn(idx = 0) { return this.page.getByTestId(`btn-add-salary-change-${idx}`); }
+  addPvdRateBtn(idx = 0) { return this.page.getByTestId(`btn-add-pvd-rate-${idx}`); }
+  pvdRateRow(idx = 0, row = 0) { return this.page.getByTestId(`pvd-rate-${idx}-${row}`); }
+  backPayAmount(idx = 0, row = 0) { return this.page.getByTestId(`txt-backpay-amount-${idx}-${row}`); }
+
+  /** Adds a PVD % that starts mid-year (first row). */
+  async addPvdRate(month, emp, co, idx = 0) {
+    await this.addPvdRateBtn(idx).click();
+    await this.page.getByTestId(`sel-pvd-rate-month-${idx}-0`).selectOption(String(month));
+    for (const [side, value] of [['emp', emp], ['co', co]]) {
+      const input = this.page.getByTestId(`txt-pvd-rate-${side}-${idx}-0`);
+      await input.fill(String(value));
+      await input.blur();
+    }
+  }
+
+  taxYearBtn(ce) { return this.page.getByTestId(`btn-tax-year-${ce}`); }
 
   deductionInput(field) { return this.page.getByTestId(`txt_${field}_taxPage`); }
 }

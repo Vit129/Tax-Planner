@@ -22,9 +22,9 @@ import {
   buildEasyAiPrompt,
   buildAiChatUrl,
   getStartSalary,
-  getFirstRaise,
+  getChangeRows,
   setStartSalary,
-  setFirstRaise,
+  planChangeRows,
   setYearlyOtherIncome,
 } from '../src/easyTaxAdapter.js';
 import { calculateTaxPlan } from '../src/logic/taxLogic.js';
@@ -35,6 +35,8 @@ import {
   LEGACY_V2_SAMPLE_FIXTURE,
 } from './fixtures/taxLogic/scenarios.data.js';
 
+const withRaise = (core, month, salary) => planChangeRows(core, [{ month, salary }]).company;
+
 describe('easyTaxAdapter — Display, Round-Trip, Edit, and Legacy V2 Compatibility', () => {
   it('[TC-ADAPTER-IT-001][BE-IT] maps the SAMPLE CO fixture to exact @vit129/tax-ui display fields and Tax-Planner plan math', () => {
     const [tpComp] = SHAPE_FIXTURE.companies;
@@ -44,11 +46,7 @@ describe('easyTaxAdapter — Display, Round-Trip, Edit, and Legacy V2 Compatibil
     expect(core.name).toBe('SAMPLE CO');
     expect(getEmploymentRange(core)).toEqual({ start: 1, end: 12 });
     expect(getStartSalary(core)).toBe(exp.startSalary);
-    expect(getFirstRaise(core)).toEqual({
-      month: exp.raiseMonth,
-      from: exp.startSalary,
-      to: exp.raiseSalary,
-    });
+    expect(getChangeRows(core)).toEqual([{ month: exp.raiseMonth, salary: exp.raiseSalary }]);
     expect(getAnnualExtraIncome(core)).toBe(exp.yearlyOtherIncome);
     expect(getBonusTotal(core, exp.raiseSalary)).toBe(exp.bonusTotal);
     expect(core.pvdEmpRate).toBe(exp.pvdEmpRate);
@@ -113,20 +111,20 @@ describe('easyTaxAdapter — Display, Round-Trip, Edit, and Legacy V2 Compatibil
     expect(calc(tpSalReverted).taxPayable).toBe(baselineTax);
 
     // 2. Edit raise month (month 3 -> month 6 -> month 3)
-    const coreRaiseMonthEdited = setFirstRaise(core0, 6, 54500);
+    const coreRaiseMonthEdited = withRaise(core0, 6, 54500);
     const tpRaiseMonthEdited = fromCoreCompany(coreRaiseMonthEdited, baseCompanies[0]);
     expect(calc(tpRaiseMonthEdited).taxPayable).toBeLessThan(baselineTax);
 
-    const coreRaiseMonthReverted = setFirstRaise(toCoreCompany(tpRaiseMonthEdited), 3, 54500);
+    const coreRaiseMonthReverted = withRaise(toCoreCompany(tpRaiseMonthEdited), 3, 54500);
     const tpRaiseMonthReverted = fromCoreCompany(coreRaiseMonthReverted, tpRaiseMonthEdited);
     expect(calc(tpRaiseMonthReverted).taxPayable).toBe(baselineTax);
 
     // 3. Edit raise salary (54,500 -> 70,000 -> 54,500)
-    const coreRaiseSalEdited = setFirstRaise(core0, 3, 70000);
+    const coreRaiseSalEdited = withRaise(core0, 3, 70000);
     const tpRaiseSalEdited = fromCoreCompany(coreRaiseSalEdited, baseCompanies[0]);
     expect(calc(tpRaiseSalEdited).taxPayable).toBeGreaterThan(baselineTax);
 
-    const coreRaiseSalReverted = setFirstRaise(toCoreCompany(tpRaiseSalEdited), 3, 54500);
+    const coreRaiseSalReverted = withRaise(toCoreCompany(tpRaiseSalEdited), 3, 54500);
     const tpRaiseSalReverted = fromCoreCompany(coreRaiseSalReverted, tpRaiseSalEdited);
     expect(calc(tpRaiseSalReverted).taxPayable).toBe(baselineTax);
 

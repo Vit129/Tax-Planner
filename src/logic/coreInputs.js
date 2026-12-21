@@ -1,8 +1,7 @@
-import { evalNumber } from '@vit129/thai-tax-core';
+import { evalNumber, getCompanyIncome } from '@vit129/thai-tax-core';
 import {
   isCompanyActiveMonth,
   getCompanyMonthlySalaries,
-  getCompanyTotalIncome,
 } from './companyLogic.js';
 
 /**
@@ -42,9 +41,8 @@ export function toCoreCompany(tpCompany) {
   const bonusPerformance = evalNumber(c.bonusVariable) + evalNumber(c.bonusPerformance);
   const pvdEmpRate = evalNumber(c.pvdRateEmp ?? c.pvdEmpRate);
   const pvdCoRate = evalNumber(c.pvdRateCo ?? c.pvdCoRate);
-  const compIncome = getCompanyTotalIncome(c);
 
-  return {
+  const core = {
     ...(c.id != null ? { id: c.id } : {}),
     name: c.name ?? '',
     months,
@@ -58,8 +56,10 @@ export function toCoreCompany(tpCompany) {
     pvdEmpRate,
     pvdCoRate,
     withholdingTax,
-    compIncome,
+    backPay: c.backPay || {},
+    pvdRateByMonth: c.pvdRateByMonth || {},
   };
+  return { ...core, compIncome: getCompanyIncome(core) };
 }
 
 // First defined value wins: the shared grid's key, then the key older saved plans used.

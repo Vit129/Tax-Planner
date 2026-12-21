@@ -5,6 +5,7 @@ import { INITIAL_FLOW_STATE } from '@vit129/tax-ui';
 import EasyTaxApp from './ui/EasyTaxApp';
 import STRINGS from './config/strings';
 import { getTaxYearMetadata } from './logic/taxLogic';
+import { DEFAULT_DATA_YEAR, getOpenTaxYears, viewYear, writeYear } from './logic/planYears';
 import { evalNumber } from './logic/evalExpression';
 import {
   fromCoreCompany,
@@ -94,40 +95,49 @@ function cloneCompanies(list) {
   );
 }
 
+const BLANK_YEAR = {
+  companies: [createEmptyCompany()],
+  deductions: EMPTY_DEDUCTIONS,
+  foreignIncome: 0,
+  otherIncome: [],
+};
+
 export default function App() {
-  const taxYear = useMemo(() => getTaxYearMetadata(), []);
-
-  const [saved] = useState(() => loadSavedPlan(STORAGE_KEY));
-
-  const [isSampleMode, setIsSampleMode] = useState(() =>
-    restoreField(STORAGE_KEY, saved, (data) => Boolean(data.isSampleMode), () => true)
-  );
+  const [now] = useState(() => new Date());
+  const [selectedYear, setSelectedYear] = useState(() => getTaxYearMetadata(now).ce);
+  const taxYear = useMemo(() => getTaxYearMetadata(now, selectedYear), [now, selectedYear]);
+  const openYears = useMemo(() => getOpenTaxYears(now), [now]);
 
   const [theme, setTheme] = useState(() => getStorageItem(THEME_STORAGE_KEY) || 'light');
 
-  const [companies, setCompanies] = useState(() =>
-    restoreField(
-      STORAGE_KEY,
-      saved,
-      (data) => cloneCompanies(Array.isArray(data.companies) && data.companies.length > 0 ? data.companies : DEFAULT_SAMPLE_COMPANIES),
-      () => cloneCompanies(DEFAULT_SAMPLE_COMPANIES)
-    )
-  );
+  const [plan, setPlan] = useState(() => {
+    const saved = loadSavedPlan(STORAGE_KEY);
+    const restore = (step, fallback) => restoreField(STORAGE_KEY, saved, step, fallback);
+    return {
+      isSampleMode: restore((data) => Boolean(data.isSampleMode), () => true),
+      companies: restore(
+        (data) => cloneCompanies(Array.isArray(data.companies) && data.companies.length > 0 ? data.companies : DEFAULT_SAMPLE_COMPANIES),
+        () => cloneCompanies(DEFAULT_SAMPLE_COMPANIES)
+      ),
+      deductions: restore(
+        (data) => (data.deductions ? { ...EMPTY_DEDUCTIONS, ...data.deductions } : { ...DEFAULT_SAMPLE_DEDUCTIONS }),
+        () => ({ ...DEFAULT_SAMPLE_DEDUCTIONS })
+      ),
+      foreignIncome: restore((data) => evalNumber(data.foreignIncome), () => 0),
+      otherIncome: restoreOtherIncome(STORAGE_KEY, saved),
+      dataYear: restore((data) => Number(data.dataYear) || DEFAULT_DATA_YEAR, () => selectedYear),
+      yearArchive: restore((data) => data.yearArchive || {}, () => ({})),
+    };
+  });
 
-  const [deductions, setDeductions] = useState(() =>
-    restoreField(
-      STORAGE_KEY,
-      saved,
-      (data) => (data.deductions ? { ...EMPTY_DEDUCTIONS, ...data.deductions } : { ...DEFAULT_SAMPLE_DEDUCTIONS }),
-      () => ({ ...DEFAULT_SAMPLE_DEDUCTIONS })
-    )
+  const { companies, deductions, foreignIncome, otherIncome, isSampleMode } = useMemo(
+    () => viewYear(plan, selectedYear, BLANK_YEAR),
+    [plan, selectedYear]
   );
-
-  const [foreignIncome, setForeignIncome] = useState(() =>
-    restoreField(STORAGE_KEY, saved, (data) => evalNumber(data.foreignIncome), () => 0)
-  );
-
-  const [otherIncome, setOtherIncome] = useState(() => restoreOtherIncome(STORAGE_KEY, saved));
+  const updateYear = (updater) => setPlan((prev) => writeYear(prev, selectedYear, BLANK_YEAR, updater));
+  const updateCompanies = (updater) => updateYear((prev) => ({ companies: updater(prev.companies) }));
+  const updateDeduction = (field, val) =>
+    updateYear((prev) => ({ deductions: applyEasyDeductionUpdate(prev.deductions, field, val) }));
 
   const [flowState, setFlowState] = useState(() => ({
     ...INITIAL_FLOW_STATE,
@@ -144,17 +154,19 @@ export default function App() {
       setStorageItem(
         STORAGE_KEY,
         JSON.stringify({
-          companies,
-          deductions,
-          foreignIncome,
-          otherIncomes: otherIncome,
-          isSampleMode,
+          companies: plan.companies,
+          deductions: plan.deductions,
+          foreignIncome: plan.foreignIncome,
+          otherIncomes: plan.otherIncome,
+          isSampleMode: plan.isSampleMode,
+          dataYear: plan.dataYear,
+          yearArchive: plan.yearArchive,
         })
       );
     } catch (error) {
       console.warn('Plan could not be saved', error);
     }
-  }, [companies, deductions, foreignIncome, otherIncome, isSampleMode]);
+  }, [plan]);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -170,12 +182,8 @@ export default function App() {
   };
 
   const handleStartOwn = () => {
-    setCompanies([createEmptyCompany()]);
-    setDeductions({ ...EMPTY_DEDUCTIONS });
-    setForeignIncome(0);
-    setOtherIncome([]);
+    updateYear(() => ({ ...BLANK_YEAR, isSampleMode: false }));
     setSimExtra({ extraRmf: 0, extraEsg: 0 });
-    setIsSampleMode(false);
     setFlowState({
       ...INITIAL_FLOW_STATE,
       hasSavedOwnData: true,
@@ -184,12 +192,14 @@ export default function App() {
   };
 
   const handleLoadSample = () => {
-    setCompanies(cloneCompanies(DEFAULT_SAMPLE_COMPANIES));
-    setDeductions({ ...DEFAULT_SAMPLE_DEDUCTIONS });
-    setForeignIncome(0);
-    setOtherIncome([]);
+    updateYear(() => ({
+      companies: cloneCompanies(DEFAULT_SAMPLE_COMPANIES),
+      deductions: { ...DEFAULT_SAMPLE_DEDUCTIONS },
+      foreignIncome: 0,
+      otherIncome: [],
+      isSampleMode: true,
+    }));
     setSimExtra({ extraRmf: 0, extraEsg: 0 });
-    setIsSampleMode(true);
     setFlowState({
       ...INITIAL_FLOW_STATE,
       hasSavedOwnData: false,
@@ -198,24 +208,24 @@ export default function App() {
   };
 
   const handleUpdateCompany = (idx, nextCore) => {
-    setCompanies((prev) =>
+    updateCompanies((prev) =>
       prev.map((c, i) => (i === idx ? fromCoreCompany(nextCore, c) : c))
     );
   };
 
   const handleAddCompany = () => {
-    setCompanies((prev) => [
+    updateCompanies((prev) => [
       ...prev,
       createNextTpCompany(prev, STRINGS.COMPANY_DEFAULT_PREFIX),
     ]);
   };
 
   const handleRemoveCompany = (idx) => {
-    setCompanies((prev) => (prev.length > 1 ? prev.filter((_, i) => i !== idx) : prev));
+    updateCompanies((prev) => (prev.length > 1 ? prev.filter((_, i) => i !== idx) : prev));
   };
 
   const handleUpdateWithholding = (idx, val) => {
-    setCompanies((prev) =>
+    updateCompanies((prev) =>
       prev.map((c, i) =>
         i === idx
           ? {
@@ -231,19 +241,22 @@ export default function App() {
   };
 
   const handleResetToAutoWithholding = () => {
-    setCompanies((prev) => prev.map((c) => ({ ...c, withholdingTax: '' })));
+    updateCompanies((prev) => prev.map((c) => ({ ...c, withholdingTax: '' })));
   };
 
   const handleUpdateDeduction = (field, val) => {
-    setDeductions((prev) => applyEasyDeductionUpdate(prev, field, val));
+    updateDeduction(field, val);
   };
 
-  const handleUpdateRmf = (val) => {
-    setDeductions((prev) => applyEasyDeductionUpdate(prev, 'rmf', val));
+  // A new real amount changes the remaining room, so any what-if purchase starts over.
+  const handleUpdateFund = (field, val) => {
+    setSimExtra({ extraRmf: 0, extraEsg: 0 });
+    updateDeduction(field, val);
   };
 
-  const handleUpdateEsg = (val) => {
-    setDeductions((prev) => applyEasyDeductionUpdate(prev, 'thaiEsg', val));
+  const handleSelectYear = (year) => {
+    setSelectedYear(year);
+    setSimExtra({ extraRmf: 0, extraEsg: 0 });
   };
 
   return (
@@ -252,7 +265,7 @@ export default function App() {
       deductions={deductions}
       foreignIncome={foreignIncome}
       otherIncome={otherIncome}
-      onChangeOtherIncome={setOtherIncome}
+      onChangeOtherIncome={(next) => updateYear(() => ({ otherIncome: next }))}
       flowState={flowState}
       onUpdateFlow={setFlowState}
       simExtra={simExtra}
@@ -263,14 +276,16 @@ export default function App() {
       onUpdateWithholding={handleUpdateWithholding}
       onResetToAutoWithholding={handleResetToAutoWithholding}
       onUpdateDeduction={handleUpdateDeduction}
-      onUpdateRmf={handleUpdateRmf}
-      onUpdateEsg={handleUpdateEsg}
+      onUpdateRmf={(val) => handleUpdateFund('rmf', val)}
+      onUpdateEsg={(val) => handleUpdateFund('thaiEsg', val)}
       onResetSample={handleLoadSample}
       onClearData={handleStartOwn}
       isSampleData={isSampleMode}
       theme={theme}
       onToggleTheme={handleToggleTheme}
       taxYear={taxYear}
+      openYears={openYears}
+      onSelectYear={handleSelectYear}
       onOpenAi={(provider, prompt) => window.open(buildAiChatUrl(provider, prompt), '_blank', 'noopener,noreferrer')}
     />
   );

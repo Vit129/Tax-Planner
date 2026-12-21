@@ -11,12 +11,14 @@ import {
   calculateLimits,
   calculateComprehensiveTax,
   getMarginalTaxRate as coreMarginalTaxRate,
+  getDerivedTaxYear,
   isExcludedFromFiling,
+  monthsLeftInTaxYear,
   evalNumber,
   generateAiRmfPrompt as generateCoreAiRmfPrompt,
 } from '@vit129/thai-tax-core';
 import STRINGS from '../config/strings.js';
-import { getCompanyBreakdown } from './companyLogic.js';
+import { getCompanyBreakdown } from './companyBreakdown.js';
 import { toCoreInputs } from './coreInputs.js';
 
 const RULES = RULES_2569;
@@ -54,7 +56,7 @@ export function calculateTaxPlan(companies, deductionsInput, foreignIncome = 0, 
   const limits = calculateLimits(inputs, scenario, RULES);
   const income = core.incomeDetails;
 
-  const companyBreakdowns = cos.map((c) => getCompanyBreakdown(c, calculateProgressiveTax));
+  const companyBreakdowns = cos.map((c) => getCompanyBreakdown(c, RULES));
   const deductionItems = core.items.map(([label, amount]) => ({ label, amount: Math.round(amount) }));
   const deductions = deductionItems.reduce((acc, item) => acc + item.amount, 0);
   const totalIncome = core.totalAssessableIncome;
@@ -136,13 +138,18 @@ export function calculateTaxPlan(companies, deductionsInput, foreignIncome = 0, 
 /**
  * Pure function to compute tax year metadata and remaining months for DCA.
  */
-export function getTaxYearMetadata(now = new Date()) {
-  const ce = now.getMonth() >= 6 ? now.getFullYear() : now.getFullYear() - 1;
+export function getTaxYearMetadata(now = new Date(), ce = getDerivedTaxYear(now).ce) {
   const be = ce + 543;
   const fileBe = be + 1;
-  const monthsLeft =
-    now.getFullYear() === ce ? 12 - now.getMonth() : now.getFullYear() < ce ? 12 : 0;
-  return { ce, be, fileBe, monthsLeft };
+  return {
+    ce,
+    be,
+    fileBe,
+    monthsLeft: monthsLeftInTaxYear(now, ce),
+    // Tax-Planner calculates with the 2569 rules only; the header warns for any other year.
+    rulesSupported: ce === TAX_YEAR_CE,
+    rulesYearCE: TAX_YEAR_CE,
+  };
 }
 
 /**

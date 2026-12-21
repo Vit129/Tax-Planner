@@ -1,18 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import {
-  getCompanyMonthlySalaries,
-  getCompanyAnnualSalary,
-  getCompanyLastSalary,
-  getCompanyFixedBonus,
-  getCompanyTotalBonus,
-  getCompanyExtraIncome,
-  getCompanyTotalIncome,
-  getCompanyPvdEmployee,
-  getCompanySocialSecurity,
-  estimateCompanyWithholding,
-  getCompanyBreakdown,
-} from '../src/logic/companyLogic.js';
-import { calculateProgressiveTax } from '../src/logic/taxLogic.js';
+import { RULES_2569 } from '@vit129/thai-tax-core';
+import { getCompanyMonthlySalaries, getCompanyLastSalary } from '../src/logic/companyLogic.js';
+import { getCompanyBreakdown } from '../src/logic/companyBreakdown.js';
+import { calculateTaxPlan } from '../src/logic/taxLogic.js';
+
+const breakdown = (co) => getCompanyBreakdown(co, RULES_2569);
 
 describe('companyLogic', () => {
   it('[TC-COMPANY-LOGIC-001][BE-UT] calculates 12 months with fixed base salary correctly', () => {
@@ -24,7 +16,7 @@ describe('companyLogic', () => {
     const salaries = getCompanyMonthlySalaries(co);
     expect(salaries).toHaveLength(12);
     expect(salaries.every(s => s === 65000)).toBe(true);
-    expect(getCompanyAnnualSalary(co)).toBe(65000 * 12);
+    expect(breakdown(co).salary).toBe(65000 * 12);
   });
 
   it('[TC-COMPANY-LOGIC-002][BE-UT] handles mid-year start (e.g. April to Dec = 9 months)', () => {
@@ -39,7 +31,7 @@ describe('companyLogic', () => {
     expect(salaries[2]).toBe(0);
     expect(salaries[3]).toBe(75000);
     expect(salaries[11]).toBe(75000);
-    expect(getCompanyAnnualSalary(co)).toBe(75000 * 9);
+    expect(breakdown(co).salary).toBe(75000 * 9);
   });
 
   it('[TC-COMPANY-LOGIC-003][BE-UT] handles mid-year salary adjustment with carry-forward', () => {
@@ -61,7 +53,7 @@ describe('companyLogic', () => {
     expect(salaries[11]).toBe(75000);
 
     const expectedTotal = 65000 * 3 + 70000 * 6 + 75000 * 3;
-    expect(getCompanyAnnualSalary(co)).toBe(expectedTotal);
+    expect(breakdown(co).salary).toBe(expectedTotal);
     expect(getCompanyLastSalary(co)).toBe(75000);
   });
 
@@ -76,7 +68,7 @@ describe('companyLogic', () => {
     const salaries = getCompanyMonthlySalaries(co);
     expect(salaries[4]).toBe(25000); // May overridden
     expect(salaries[5]).toBe(50000); // June back to base
-    expect(getCompanyExtraIncome(co)).toBe(4000);
+    expect(breakdown(co).extra).toBe(4000);
   });
 
   it('[TC-COMPANY-LOGIC-005][BE-UT] calculates fixed bonus using the last active salary', () => {
@@ -87,8 +79,7 @@ describe('companyLogic', () => {
       salaryAdjustments: [{ month: 6, salary: 80000 }],
       bonusFixedMonths: 2,
     };
-    expect(getCompanyFixedBonus(co)).toBe(160000);
-    expect(getCompanyTotalBonus(co)).toBe(160000);
+    expect(breakdown(co).bonus).toBe(160000);
   });
 
   it('[TC-COMPANY-LOGIC-006][BE-UT] calculates PVD contribution based on adjusted monthly salaries', () => {
@@ -99,7 +90,7 @@ describe('companyLogic', () => {
       salaryAdjustments: [{ month: 7, salary: 120000 }],
       pvdRateEmp: 5,
     };
-    expect(getCompanyPvdEmployee(co)).toBe(66000);
+    expect(breakdown(co).pvd).toBe(66000);
   });
 
   it('[TC-COMPANY-LOGIC-007][BE-UT] calculates social security properly capped per month (875/mo, 10,500/yr in 2569)', () => {
@@ -108,7 +99,7 @@ describe('companyLogic', () => {
       endMonth: 12,
       baseSalary: 50000,
     };
-    expect(getCompanySocialSecurity(co)).toBe(10500);
+    expect(calculateTaxPlan([co], {}).ssDeduction).toBe(10500);
   });
 
   it('[TC-COMPANY-LOGIC-008][BE-UT] estimates employer withholding tax and breakdown accurately', () => {
@@ -119,12 +110,16 @@ describe('companyLogic', () => {
       bonusFixedMonths: 1,
       pvdRateEmp: 5,
     };
-    const wh = estimateCompanyWithholding(co, calculateProgressiveTax);
-    expect(wh).toBeGreaterThan(0);
-    expect(wh).toBeLessThan(getCompanyTotalIncome(co));
-
-    const bd = getCompanyBreakdown(co, calculateProgressiveTax);
+    // 1,040,000 - 100,000 - 60,000 - 10,500 - 48,000 = 821,500 net
+    const bd = breakdown(co);
+    expect(bd.whEst).toBe(79300);
     expect(bd.whReal).toBe(false);
-    expect(bd.wh).toBe(wh);
+    expect(bd.wh).toBe(79300);
+    expect(breakdown({ ...co, withholdingTax: 0 })).toMatchObject({ whReal: true, wh: 0 });
+  });
+
+  it('[TC-COMPANY-LOGIC-009][BE-UT] annualizes a mid-year start by the pay periods left in the year', () => {
+    // October start: 3 months x 100,000 = 300,000; net 300,000 - 100,000 - 60,000 - 2,625 = 137,375, below 150,000.
+    expect(breakdown({ startMonth: 10, endMonth: 12, baseSalary: 100000 }).whEst).toBe(0);
   });
 });
