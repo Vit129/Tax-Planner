@@ -4,6 +4,16 @@ Notable changes to Tax-Planner are documented here. This file follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.0] - 2026-12-21
+
+### Added
+- Match My-Investment-Port salary, PVD and tax-year handling ([`d883b70`](https://github.com/Vit129/Tax-Planner/commit/d883b70f27d06c66dcaacfd65ab061e9f2ad6b68))
+
+### Documentation
+- Sync README, architecture, product, and design with current code ([#25](https://github.com/Vit129/Tax-Planner/pull/25)) ([`7a94726`](https://github.com/Vit129/Tax-Planner/commit/7a9472621c6a912372d3fa73217ac73689c3265e))
+- Adopt 4-doc model with PROJECT_STRUCTURE.md and retire CONTEXT.md ([#26](https://github.com/Vit129/Tax-Planner/pull/26)) ([`736fc2e`](https://github.com/Vit129/Tax-Planner/commit/736fc2e32c3cc7e928695e008bb5871ff6e0044b))
+- Update test locations and CI commands ([`dfb4e44`](https://github.com/Vit129/Tax-Planner/commit/dfb4e44ab570987c8eccb358ecd79cad1bfb6c73))
+
 ## [2.0.6] - 2026-12-06
 
 ### Fixed
