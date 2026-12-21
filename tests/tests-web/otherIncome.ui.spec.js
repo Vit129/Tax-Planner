@@ -44,7 +44,7 @@ test('[TC-OTHER-WEB-004][FE-IT][Success] a plan saved in the legacy shape loads 
   const taxPage = new OtherIncomePage(page);
   await taxPage.loadLegacyPlan([LEGACY_RENT]);
   await taxPage.expectPersistedEntry({ income: 200000, withholding: 3000 });
-  await expect(taxPage.actualExpense(0)).toHaveValue('40000');
+  await expect(taxPage.actualExpense(0)).toHaveValue('40,000');
   const backup = JSON.parse(await taxPage.storedKey('TAX_PLANNER_DATA_V2_LEGACY_OTHER_INCOME'));
   expect(backup).toEqual([LEGACY_RENT]);
   await expect.poll(async () => {

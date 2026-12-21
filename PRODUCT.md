@@ -52,6 +52,8 @@
 ### Feature 1: Multi-Employer Income & Salary Progression
 - **Company Management:** Add up to 5 companies with individual start/end employment months.
 - **Salary Adjustments Timeline:** Add mid-year raises with effective start months (e.g. Apr ฿65k → Oct ฿75k); visual chips with quick deletion.
+- **Back Pay & PVD % Changes:** A raise can take effect earlier than it is paid; the employee and employer PVD % can change mid-year.
+- **Separate Tax Years:** From January to June last year and the new year are both open, each with its own data.
 - **Granular Month Grid:** Click any month (Jan–Dec) to override specific salary, add commissions, bonuses, or overtime.
 - **Automatic Deductions:** Auto-calculates Social Security (SS max ฿875/mo, ฿10,500/yr cap for 2569) and employee/employer Provident Fund (PVD).
 

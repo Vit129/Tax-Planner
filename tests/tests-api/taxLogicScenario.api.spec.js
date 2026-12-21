@@ -10,12 +10,14 @@ import {
   applyEasyDeductionUpdate,
   toEasyPlan,
   getStartSalary,
-  getFirstRaise,
+  getChangeRows,
   setStartSalary,
-  setFirstRaise,
+  planChangeRows,
   setYearlyOtherIncome,
 } from '../../src/easyTaxAdapter.js';
 import { SCENARIOS, SHAPE_FIXTURE, LEGACY_V2_SAMPLE_FIXTURE } from '../fixtures/taxLogic/scenarios.data.js';
+
+const withRaise = (core, month, salary) => planChangeRows(core, [{ month, salary }]).company;
 
 test.describe('@Critical [TS-TAX-API] Tax Mathematical Engine & RMF Logic Scenarios', () => {
   for (const sc of SCENARIOS) {
@@ -87,11 +89,7 @@ test.describe('@Critical [TS-TAX-API] Tax Mathematical Engine & RMF Logic Scenar
     const exp = SHAPE_FIXTURE.expectedDisplay;
 
     expect(getStartSalary(core)).toBe(exp.startSalary);
-    expect(getFirstRaise(core)).toEqual({
-      month: exp.raiseMonth,
-      from: exp.startSalary,
-      to: exp.raiseSalary,
-    });
+    expect(getChangeRows(core)).toEqual([{ month: exp.raiseMonth, salary: exp.raiseSalary }]);
     expect(getAnnualExtraIncome(core)).toBe(exp.yearlyOtherIncome);
     expect(getBonusTotal(core, exp.raiseSalary)).toBe(exp.bonusTotal);
 
@@ -102,8 +100,8 @@ test.describe('@Critical [TS-TAX-API] Tax Mathematical Engine & RMF Logic Scenar
     // Edit & revert each field
     const calc = (comp, ded = SHAPE_FIXTURE.deductions) => toEasyPlan([comp], ded).taxPayable;
     expect(calc(fromCoreCompany(setStartSalary(core, 52500), tpComp))).not.toBe(exp.taxPayable);
-    expect(calc(fromCoreCompany(setFirstRaise(core, 6, 54500), tpComp))).not.toBe(exp.taxPayable);
-    expect(calc(fromCoreCompany(setFirstRaise(core, 3, 70000), tpComp))).not.toBe(exp.taxPayable);
+    expect(calc(fromCoreCompany(withRaise(core, 6, 54500), tpComp))).not.toBe(exp.taxPayable);
+    expect(calc(fromCoreCompany(withRaise(core, 3, 70000), tpComp))).not.toBe(exp.taxPayable);
     expect(calc(fromCoreCompany(applyBonus(core, 200000), tpComp))).not.toBe(exp.taxPayable);
     expect(calc(fromCoreCompany(setYearlyOtherIncome(core, 50000), tpComp))).not.toBe(exp.taxPayable);
     expect(calc(fromCoreCompany({ ...core, pvdEmpRate: 5 }, tpComp))).not.toBe(exp.taxPayable);

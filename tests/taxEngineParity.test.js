@@ -18,6 +18,10 @@ const INTENTIONAL = {
       retirementPoolUsed: [150000, 108000], retirementPoolRemain: [350000, 392000], esgCap: [168000, 108000], esgRoom: [168000, 108000],
     },
   },
+  'legacy-v2-sample': {
+    rule: 'withholding estimate annualizes by the pay periods left in the year (Departmental Instruction Paw 96/2543)',
+    fields: { totalWithholding: [23912, 13876], settlementDiff: [10612, 576] },
+  },
   'diff-foreign': { rule: 'legacy foreignIncome is not 40(1)/(2): no 50% expense allowance', fields: { expenses: [78000, 48000], netIncome: [13200, 43200] } },
 };
 const CASES = [...SCENARIOS, SHAPE_FIXTURE, LEGACY_V2_SAMPLE_FIXTURE, ...PARITY_EXTRA_CASES];

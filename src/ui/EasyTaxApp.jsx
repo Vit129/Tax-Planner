@@ -2,12 +2,14 @@ import React, { useMemo } from 'react';
 import {
   TaxEasyApp,
   TaxIncomeTabs,
+  TAX_UI_TH_STRINGS,
   buildSimulatorModel,
   buildSimulatorTargets,
   isSampleBannerVisible,
 } from '@vit129/tax-ui';
 import STRINGS from '../config/strings';
 import OtherIncomeSummary from './OtherIncomeSummary';
+import TaxYearSwitch from './TaxYearSwitch';
 import {
   toEasyInputs,
   toEasyPlan,
@@ -39,6 +41,8 @@ export default function EasyTaxApp({
   theme,
   onToggleTheme,
   taxYear,
+  openYears,
+  onSelectYear,
   onOpenAi,
 }) {
   const isDark = theme === 'dark';
@@ -75,7 +79,7 @@ export default function EasyTaxApp({
 
   const labels = useMemo(
     () => ({
-      ...STRINGS.EASY_TAX_UI_LABELS,
+      ...TAX_UI_TH_STRINGS,
       AI_HOUSES: STRINGS.DEFAULT_AI_HOUSES,
       VAL_TAX_FORM_90: STRINGS.VAL_TAX_FORM_90,
     }),
@@ -92,6 +96,7 @@ export default function EasyTaxApp({
   return (
     <div className="easy-tax-shell min-h-screen bg-background text-foreground" data-theme={theme}>
       <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-end gap-2 px-4 pt-3">
+        <TaxYearSwitch years={openYears} selectedYear={taxYear.ce} onSelectYear={onSelectYear} />
         {!sampleBannerShown && (
           <button
             type="button"
