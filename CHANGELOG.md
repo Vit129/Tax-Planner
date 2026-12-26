@@ -4,6 +4,11 @@ Notable changes to Tax-Planner are documented here. This file follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.1] - 2026-12-26
+
+### Documentation
+- Say where a project-only skill goes ([`44b54a5`](https://github.com/Vit129/Tax-Planner/commit/44b54a5feac366c6e9950458b191d8874b2d90b5))
+
 ## [2.1.0] - 2026-12-21
 
 ### Added
