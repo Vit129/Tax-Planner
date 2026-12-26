@@ -14,6 +14,11 @@
 - If `project_search` reports a stale index, treat its graph hits as hints and confirm them with `rg` and `Read`.
 - Code-index output is local. Never commit it.
 
+## Project skills
+
+- This repo has none yet: everything in `.claude/skills/` is deployed by aodd-aisdlc. Do not edit it here.
+- A skill for this app only goes in `_skills/<name>/`, linked from `.claude/skills/<name>` (Claude Code) and `.agents/skills/<name>` (Antigravity) with `ln -s ../../_skills/<name>`. Edit only `_skills/`.
+
 ## Domain Rules (2569 / 2026)
 - Social Security (ม.33) ceiling is ฿17,500/mo (5% = ฿875/mo, ฿10,500/yr cap under Phase 1 law); never revert to legacy ฿750/฿9,000.
 
