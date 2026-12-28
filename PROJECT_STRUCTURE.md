@@ -22,8 +22,9 @@ Tax-Planner/
     io/                          storage.js (localStorage access), savedPlan.js (restore + legacy migration)
     ui/                          EasyTaxApp, TaxYearSwitch, OtherIncomeSummary, shared/
   tests/
-    *.test.js                    Vitest unit and integration tests
-    fixtures/                    shared scenario data (taxLogic, otherIncome, parity)
+    *.test.js                    Vitest unit and integration tests (incl. architectureGuard.test.js)
+    architectureGuardHelper.js   scanner and baseline-ratchet helper for architectureGuard.test.js
+    fixtures/                    shared scenario data (taxLogic, otherIncome, parity) and architecture/ guard fixtures + baseline.json
     pages/                       Playwright page objects (taxLogic, otherIncome)
     tests-api/                   headless engine scenario specs (Playwright runner)
     tests-web/                   browser end-to-end specs (Playwright runner)

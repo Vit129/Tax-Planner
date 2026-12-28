@@ -1,0 +1,7 @@
+{
+  "logic-boundary": {},
+  "thai-only-in-strings": {},
+  "color-literals-only-in-colors": {},
+  "typography-literals-only-in-typography": {},
+  "strings-key-exists": {}
+}

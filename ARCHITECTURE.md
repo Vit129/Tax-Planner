@@ -51,6 +51,7 @@ Test titles carry `[LAYER-KIND]` tags (`BE|FE` × `BL|UT|IT`), mapping BE (`src/
 - **Calculation & parity invariants (`npm test`):** Deductions, method 1/2 tax calculations, Pension Overflow, and 2569 SSO `฿10,500/yr` cap match `@vit129/thai-tax-core` baseline fixtures.
 - **Persistence & migration safety:** Only `src/io/` touches `localStorage`; legacy `otherIncome` arrays migrate once (`migrateLegacyOtherIncome`) while preserving raw backups under `TAX_PLANNER_DATA_V2_LEGACY_OTHER_INCOME`.
 - **Build check:** `npm run build` verifies the Vite production bundle.
+- **Architecture guard (`tests/architectureGuard.test.js`):** Runs inside `npx vitest run` to enforce `src/logic/` purity (no React, `src/ui/`, `src/io/`, or `document`/`window`/`localStorage`/`fetch`), Thai text only in `src/config/strings.js`, color literals only in `src/config/colors.js`, literal `fontSize`/`fontFamily` only in `src/config/typography.js`, and valid `STRINGS` key reads against a shrink-only baseline at `tests/fixtures/architecture/baseline.json`. Negative controls live beside the baseline.
 
 ## Decisions & ADRs
 
