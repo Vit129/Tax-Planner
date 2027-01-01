@@ -4,6 +4,14 @@ Notable changes to Tax-Planner are documented here. This file follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.2] - 2027-01-01
+
+### Documentation
+- Convert DESIGN.md to the open DESIGN.md format ([`292c95f`](https://github.com/Vit129/Tax-Planner/commit/292c95f3c89e5607f988e82c6bcc94fe7beb8881))
+
+### Fixed
+- Make red text readable in both themes ([`03aaa4e`](https://github.com/Vit129/Tax-Planner/commit/03aaa4e2f790e3f839c4dedd8b95a52033a5e480))
+
 ## [2.1.1] - 2026-12-26
 
 ### Documentation
