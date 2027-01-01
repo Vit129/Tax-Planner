@@ -15,7 +15,7 @@ colors:
     secondary: "#EDF3F0"
     muted: "#DCE6E0"
     muted-foreground: "#52665E"
-    destructive: "#E11D48"
+    destructive: "#BE123C"
     destructive-foreground: "#FFFFFF"
     border: "#D2DFD8"
     input: "#D2DFD8"
@@ -31,8 +31,8 @@ colors:
     secondary: "#141C2A"
     muted: "#1A2436"
     muted-foreground: "#8B9BB2"
-    destructive: "#E11D48"
-    destructive-foreground: "#FFFFFF"
+    destructive: "#FB7185"
+    destructive-foreground: "#0F1520"
     border: "#1E2B3E"
     input: "#1E2B3E"
     ring: "#14D48E"
@@ -169,7 +169,7 @@ Shared UI comes from `@vit129/tax-ui`. The `warning-text` pairs in the YAML are 
 ## Do's and Don'ts
 
 - **Do** keep text at WCAG 2.1 AA: at least 4.5:1 for normal text, 3:1 for large text.
-- **Known gap:** `text-destructive` is below 4.5:1 on the dark card (3.89), the dark page (4.19) and the light page (4.35), and shared components use it for small text.
+- **Do** keep `text-destructive` at 4.5:1 or more on the card, the page and its own 15% tint: shared components use it for small text. That is why it is darker in light mode and lighter in dark mode.
 - **Don't** add legacy v1 CSS or component-level inline `fontSize` overrides.
 
 ## Screens
