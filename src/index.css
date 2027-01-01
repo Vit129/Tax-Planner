@@ -53,7 +53,7 @@
   --muted-foreground: #52665E;
   --accent-surface: #EDF3F0;
   --accent-foreground: #0F1D18;
-  --destructive: #E11D48;
+  --destructive: #BE123C;
   --destructive-foreground: #FFFFFF;
   --sh-border: #D2DFD8;
   --input: #D2DFD8;
@@ -95,8 +95,8 @@
   --muted-foreground: #8B9BB2;
   --accent-surface: #141C2A;
   --accent-foreground: #EEF3F8;
-  --destructive: #E11D48;
-  --destructive-foreground: #FFFFFF;
+  --destructive: #FB7185;
+  --destructive-foreground: #0F1520;
   --sh-border: #1E2B3E;
   --input: #1E2B3E;
   --ring: #14D48E;
